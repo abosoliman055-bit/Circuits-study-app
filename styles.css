@@ -326,3 +326,48 @@ textarea:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+:root[dir="rtl"] { font-family: "Cairo", "DM Sans", sans-serif; }
+:root[dir="rtl"] body { font-family: "Cairo", "DM Sans", sans-serif; }
+:root[dir="rtl"] h1,
+:root[dir="rtl"] h2,
+:root[dir="rtl"] h3 { font-family: "Cairo", "DM Sans", sans-serif; letter-spacing: 0; }
+:root[dir="rtl"] .brand,
+:root[dir="rtl"] .brand-copy,
+:root[dir="rtl"] .profile-card { direction: ltr; }
+:root[dir="rtl"] .nav-link,
+:root[dir="rtl"] .topic-choice,
+:root[dir="rtl"] .practice-tab,
+:root[dir="rtl"] .scratch-area,
+:root[dir="rtl"] .required-box,
+:root[dir="rtl"] .solution-details { text-align: right; }
+:root[dir="rtl"] .formula-box,
+:root[dir="rtl"] mjx-container,
+:root[dir="rtl"] .math-display,
+:root[dir="rtl"] .ltr-inline,
+:root[dir="rtl"] .question-image,
+:root[dir="rtl"] .article-image,
+:root[dir="rtl"] .question-count,
+:root[dir="rtl"] .question-badge,
+:root[dir="rtl"] .countdown-units,
+:root[dir="rtl"] .mock-timer { direction: ltr; unicode-bidi: isolate; }
+:root[dir="rtl"] .formula-box,
+:root[dir="rtl"] .math-display { text-align: center; }
+:root[dir="rtl"] .topic-choice.active { box-shadow: inset -2px 0 var(--accent); }
+:root[dir="rtl"] .status-pulse,
+:root[dir="rtl"] .settings-dot { margin-right: 0; margin-left: 6px; }
+:root[dir="rtl"] .progress-track { direction: ltr; }
+:root[dir="rtl"] .flash-controls,
+:root[dir="rtl"] .article-actions,
+:root[dir="rtl"] .question-actions { direction: rtl; }
+@media (max-width: 760px) {
+  .topbar-actions { gap: 7px; }
+  .top-settings { padding: 7px 8px; font-size: 10px; }
+}
+@media (max-width: 340px) {
+  body { min-width: 0; }
+  .topbar { gap: 5px; padding-right: 8px; padding-left: 8px; }
+  .breadcrumb { gap: 5px; font-size: 10px; }
+  .breadcrumb span, .breadcrumb i { font-size: 8px; }
+  .topbar-actions { gap: 5px; }
+  .top-settings { padding: 5px 6px; font-size: 9px; }
+}

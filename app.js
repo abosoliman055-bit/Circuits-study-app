@@ -18,9 +18,231 @@
     progress: "circuits-study-progress-v1",
     scratch: "circuits-study-scratch-v1",
     theme: "circuits-study-theme-v1",
+    language: "circuits-study-language-v1",
     apiKey: "circuits-study-gemini-key-v1",
     mock: "circuits-study-mock-v1"
   };
+  const UI_AR = {
+    "WORKSPACE": "مساحة الدراسة",
+    "YOUR PROGRESS": "إنجازك",
+    "Notes reviewed": "ملاحظات تمت مراجعتها",
+    "Keep building your course progress.": "واصل التقدم في دراسة المقرر.",
+    "Your progress is saved locally": "يُحفظ تقدمك على هذا الجهاز",
+    "AI & preferences": "الذكاء الاصطناعي والإعدادات",
+    "AI settings": "إعدادات AI",
+    "Dashboard": "الرئيسية",
+    "Learn": "التعلّم",
+    "Flashcards": "البطاقات التعليمية",
+    "Practice hub": "مركز التدريب",
+    "Home": "الرئيسية",
+    "Cards": "البطاقات",
+    "Practice": "التدريب",
+    "YOUR ELECTRIC CIRCUITS WORKSPACE": "مساحة دراسة الدوائر الكهربائية",
+    "Make every circuit": "افهم كل دائرة",
+    "make sense.": "بوضوح.",
+    "Your focused space to learn, practice, and feel exam-ready. One concept at a time.": "مساحتك للتعلّم والتدرب والاستعداد للاختبار، مفهوماً واحداً في كل مرة.",
+    "Continue learning": "تابع التعلّم",
+    "Open practice hub": "افتح مركز التدريب",
+    "TIME UNTIL YOUR EXAM": "الوقت المتبقي للاختبار",
+    "days": "يوم",
+    "hrs": "ساعة",
+    "min": "دقيقة",
+    "sec": "ثانية",
+    "Date": "التاريخ",
+    "Time": "الوقت",
+    "Lectures completed": "محاضرات مكتملة",
+    "Sections completed": "سكاشن مكتملة",
+    "Questions solved": "مسائل محلولة",
+    "course notes reviewed": "من ملاحظات المقرر تمت مراجعتها",
+    "Your study space": "مساحة دراستك",
+    "Pick up where you left off.": "تابع من حيث توقفت.",
+    "Learn & understand": "تعلّم وافهم",
+    "Clear explanations, formulas, and worked examples.": "شروحات واضحة وقوانين وأمثلة محلولة.",
+    "Recall with flashcards": "راجع بالبطاقات التعليمية",
+    "Quick practice for the essential laws and theorems.": "تدريب سريع على القوانين والنظريات الأساسية.",
+    "Try-first practice": "تدرّب أولاً",
+    "Four focused collections. Solutions stay hidden until you ask.": "أربعة أقسام للتدريب. تظل الحلول مخفية حتى تطلب إظهارها.",
+    "Learning progress": "تقدم التعلّم",
+    "COMPLETE": "مكتمل",
+    "Complete": "مكتمل",
+    "Not started": "لم يبدأ",
+    "Study activity": "نشاط الدراسة",
+    "THIS DEVICE": "هذا الجهاز",
+    "Learning progress saved": "تم حفظ تقدم التعلّم",
+    "topic": "موضوع",
+    "topics": "موضوعات",
+    "marked complete": "تم تحديدها كمكتملة",
+    "Your completed topics and practice will show up here.": "ستظهر هنا الموضوعات المكتملة وأنشطتك التدريبية.",
+    "Course workspace ready": "مساحة المقرر جاهزة",
+    "starter lessons ·": "دروس تمهيدية ·",
+    "flashcards": "بطاقات تعليمية",
+    "COURSE NOTES · STARTER COLLECTION": "ملاحظات المقرر · مجموعة تمهيدية",
+    "Explore the core circuit methods with structured explanations and worked examples.": "استكشف طرق تحليل الدوائر مع شروحات منظمة وأمثلة محلولة.",
+    "COURSE NOTE": "ملاحظة للمقرر",
+    "SEPARATE FROM PRACTICE": "شرح مستقل عن التدريب",
+    "✓ Completed": "✓ مكتمل",
+    "Mark lesson complete": "حدّد الدرس كمكتمل",
+    "Explain more simply (AI) ↗": "اشرحها ببساطة (ذكاء اصطناعي) ↗",
+    "Ask AI about this lesson": "اسأل الذكاء الاصطناعي عن الدرس",
+    "SOURCE:": "المصدر:",
+    "ACTIVE RECALL ·": "مراجعة نشطة ·",
+    "CARDS": "بطاقات",
+    "FLASHCARD": "بطاقة تعليمية",
+    "Flip through essential laws, theorems, and formulas. Tap the card or press Enter to flip.": "راجع القوانين والنظريات والمعادلات الأساسية. اضغط البطاقة أو Enter لقلبها.",
+    "CORE CONCEPTS": "مفاهيم أساسية",
+    "QUESTION": "سؤال",
+    "ANSWER": "إجابة",
+    "Click to reveal answer ↻": "اضغط لإظهار الإجابة ↻",
+    "Click to flip back ↻": "اضغط للعودة ↻",
+    "← Previous": "← السابق",
+    "Flip card": "اقلب البطاقة",
+    "Next →": "التالي →",
+    "TRY FIRST · REVEAL ONLY WHEN READY": "جرّب أولاً · أظهر الحل عندما تكون مستعداً",
+    "Work it out first; every solution starts hidden.": "حاول حل المسألة أولاً؛ جميع الحلول مخفية.",
+    "Four separate collections from your course files. Work it out first; every solution starts hidden.": "أربعة أقسام منفصلة من ملفات المقرر. حاول أولاً؛ جميع الحلول مخفية.",
+    "AI setup": "إعداد الذكاء الاصطناعي",
+    "AI mock exam ·": "اختبار تجريبي بالذكاء الاصطناعي ·",
+    "Course-modelled paper": "اختبار وفق نمط المقرر",
+    "Time limit:": "المدة:",
+    "minutes · Submit to reveal all solutions": "دقيقة · سلّم الاختبار لإظهار الحلول",
+    "SUBMITTED": "تم التسليم",
+    "Submit exam": "تسليم الاختبار",
+    "Exam submitted. Solutions are now revealed for review.": "تم تسليم الاختبار. ظهرت الحلول للمراجعة.",
+    "PROBLEM": "مسألة",
+    "NO PROBLEMS": "لا توجد مسائل",
+    "✦ Generate Mock Exam (AI)": "✦ أنشئ اختباراً تجريبياً",
+    "✦ Generate Extra Question": "✦ أنشئ سؤالاً إضافياً",
+    "No questions in this collection yet. Add them in data.js or generate one with AI.": "لا توجد أسئلة في هذا القسم حالياً. أضفها إلى مجموعة البيانات أو أنشئ سؤالاً بالذكاء الاصطناعي.",
+    "AI GENERATED": "مولّد بالذكاء الاصطناعي",
+    "TRY FIRST": "جرّب أولاً",
+    "Circuit diagram for": "مخطط الدائرة لـ",
+    "Required": "المطلوب",
+    "Your working / scratchpad": "مسودة الحل / مساحة الكتابة",
+    "Write your setup, equations, or notes here...": "اكتب خطواتك أو معادلاتك أو ملاحظاتك هنا...",
+    "Saved automatically on this device": "يُحفظ تلقائياً على هذا الجهاز",
+    "Solution & answer": "الحل والإجابة",
+    "Show Solution / إظهار الحل": "إظهار الحل",
+    "✓ Marked solved": "✓ تم الحل",
+    "Mark as solved": "حدّدها كمحلولة",
+    "✓ Section reviewed": "✓ تمت مراجعة السكشن",
+    "Mark section complete": "حدّد السكشن كمكتمل",
+    "Ask AI about this problem ↗": "اسأل الذكاء الاصطناعي عن المسألة ↗",
+    "Next problem →": "المسألة التالية →",
+    "SETTINGS": "الإعدادات",
+    "PERSONALIZE YOUR WORKSPACE": "خصّص مساحة دراستك",
+    "Google Gemini API key": "مفتاح Google Gemini API",
+    "Paste your API key": "ألصق مفتاح API هنا",
+    "Show": "إظهار",
+    "Hide": "إخفاء",
+    "Saved only in this browser's localStorage. The key is sent directly to Google when you use AI features.": "يُحفظ المفتاح في localStorage بهذا المتصفح فقط، ويُرسل مباشرة إلى Google عند استخدام ميزات الذكاء الاصطناعي.",
+    "Get a free key ↗": "احصل على مفتاح مجاني ↗",
+    "AI responses are generated from the course context, but always verify calculations against your notes.": "تُنشأ الإجابات اعتماداً على محتوى المقرر؛ تحقّق دائماً من الحسابات بمراجعة ملاحظاتك.",
+    "Remove key": "إزالة المفتاح",
+    "Save preferences": "حفظ الإعدادات",
+    "COURSE-CONTEXT ASSISTANT": "مساعد يعتمد على محتوى المقرر",
+    "Ask your AI tutor": "اسأل المعلّم الذكي",
+    "Ask about a step, law, or concept...": "اسأل عن خطوة أو قانون أو مفهوم...",
+    "Send ↗": "إرسال ↗",
+    "Answers are based on your current course context and may need verification.": "تعتمد الإجابات على محتوى مقررك وقد تحتاج إلى التحقق.",
+    "Preferences saved on this device.": "تم حفظ الإعدادات على هذا الجهاز.",
+    "AI preferences saved.": "تم حفظ إعدادات الذكاء الاصطناعي.",
+    "Creating a problem…": "جارٍ إنشاء مسألة…",
+    "A new try-first problem is ready. Its solution is hidden.": "المسألة الجديدة جاهزة. حلّها مخفي.",
+    "Time is up. Mock exam submitted; solutions are revealed.": "انتهى الوقت. تم تسليم الاختبار وإظهار الحلول.",
+    "Mock exam submitted. Solutions are now revealed.": "تم تسليم الاختبار وإظهار الحلول.",
+    "Toggle light and dark mode": "التبديل بين الوضع الفاتح والداكن",
+    "Toggle theme": "تبديل السمة",
+    "Switch language": "تبديل اللغة",
+    "Close settings": "إغلاق الإعدادات",
+    "Close tutor": "إغلاق المعلّم",
+    "Flip flashcard": "اقلب البطاقة التعليمية",
+    "Lecture PDFs": "ملفات المحاضرات",
+    "Section PDFs": "ملفات السكاشن",
+    "Finals & reviews": "الاختبارات والمراجعات",
+    "Lectures": "المحاضرات",
+    "Sections": "السكاشن",
+    "Question Bank": "بنك الأسئلة",
+    "Past Exams": "الاختبارات السابقة",
+    "STUDY WORKSPACE": "مساحة الدراسة",
+    "Engineering student": "طالب هندسة",
+    "ELE 141 · Circuits": "ELE 141 · دوائر كهربائية",
+    "Main navigation": "التنقل الرئيسي",
+    "Circuits Study home": "الرئيسية · دراسة الدوائر",
+    "Exam submitted. Solutions are now revealed for review.": "تم تسليم الاختبار. ظهرت الحلول للمراجعة.",
+    "minutes · Submit to reveal all solutions": "دقيقة · سلّم الاختبار لإظهار الحلول",
+    "Time limit:": "المدة:",
+    "PROBLEM": "مسألة",
+    "SOURCE:": "المصدر:",
+    "Time is up. Mock exam submitted; solutions are revealed.": "انتهى الوقت. تم تسليم الاختبار وإظهار الحلول.",
+    "Building your exam…": "جارٍ إعداد الاختبار…",
+    "Thinking through the course method…": "جارٍ التفكير في طريقة الحل…",
+    "Could not get an answer:": "تعذّر الحصول على إجابة:",
+    "API key removed from this device.": "تمت إزالة مفتاح API من هذا الجهاز.",
+    "No lesson data available.": "لا تتوفر بيانات لهذا الدرس.",
+    "AI-generated practice": "تدريب مولّد بالذكاء الاصطناعي"
+  };
+  const UI_EN = Object.keys(UI_AR).reduce(function (result, english) {
+    result[UI_AR[english]] = english;
+    return result;
+  }, {});
+  function uiText(value) {
+    const dictionary = language === "ar" ? UI_AR : UI_EN;
+    return dictionary[value] || value;
+  }
+  let language = localStorage.getItem(KEYS.language) === "ar" ? "ar" : "en";
+  function localizeEntry(entry, collection, key) {
+    if (language !== "ar") return entry;
+    const translated = data.translations && data.translations.ar && data.translations.ar[collection]
+      ? data.translations.ar[collection][key]
+      : null;
+    return translated ? Object.assign({}, entry, translated) : entry;
+  }
+  function applyLanguage() {
+    const arabic = language === "ar";
+    document.documentElement.lang = arabic ? "ar" : "en";
+    document.documentElement.dir = arabic ? "rtl" : "ltr";
+    document.documentElement.dataset.language = language;
+    document.title = arabic ? "دراسة الدوائر — الدوائر الكهربائية" : "Circuits Study — Electric Circuits";
+    const toggle = document.getElementById("languageToggle");
+    if (toggle) {
+      toggle.textContent = arabic ? "AR / EN" : "EN / AR";
+      toggle.setAttribute("aria-label", arabic ? "التبديل إلى الإنجليزية" : "Switch language to Arabic");
+      toggle.setAttribute("title", arabic ? "التبديل إلى الإنجليزية" : "Switch language to Arabic");
+    }
+    const dictionary = arabic ? UI_AR : UI_EN;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const dictionaryKeys = Object.keys(dictionary).sort(function (a, b) { return b.length - a.length; });
+    function translate(value) {
+      if (dictionary[value]) return dictionary[value];
+      let result = value;
+      dictionaryKeys.forEach(function (key) {
+        if (key.length < 4 || !result.includes(key)) return;
+        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const boundary = new RegExp("(^|[^A-Za-z0-9])(" + escaped + ")(?=$|[^A-Za-z0-9])", "g");
+        result = result.replace(boundary, function (_match, prefix) { return prefix + dictionary[key]; });
+      });
+      return result;
+    }
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim() || node.parentElement.closest("script, style, textarea, mjx-container, [dir='ltr']")) continue;
+      const translated = translate(node.nodeValue);
+      if (translated !== node.nodeValue) node.nodeValue = translated;
+    }
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (element) {
+      const original = element.getAttribute("placeholder");
+      const translated = translate(original);
+      if (translated !== original) element.setAttribute("placeholder", translated);
+    });
+    document.querySelectorAll("[aria-label], [title], img[alt]").forEach(function (element) {
+      ["aria-label", "title", "alt"].forEach(function (attribute) {
+        if (!element.hasAttribute(attribute)) return;
+        const original = element.getAttribute(attribute);
+        const translated = translate(original);
+        if (translated !== original) element.setAttribute(attribute, translated);
+      });
+    });
+  }
   const progress = loadJson(KEYS.progress, { completedLectures: [], completedSections: [], solvedQuestions: [] });
   progress.completedLectures = Array.isArray(progress.completedLectures) ? progress.completedLectures : (progress.completed || []);
   progress.completedSections = Array.isArray(progress.completedSections) ? progress.completedSections : [];
@@ -37,6 +259,13 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
     });
   }
+  function formatContent(value) {
+    const escaped = escapeHtml(value);
+    if (language !== "ar") return escaped;
+    return escaped.replace(/(?:\$\$[\s\S]*?\$\$|\$[^$]+?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\b(?:V|I|R|Z|P|Q|C|L|E)_?(?:\d+|\{\d+\})\b|\b\d+(?:\.\d+)?\s*(?:k?Ω|ohms?|mA|A|V|mW|W|Hz|µF|μF|mH|H|F|S)(?=$|[^A-Za-z0-9])|∠\s*-?\d+(?:\.\d+)?°?|j(?=[\s\dωΩ]))/g, function (part) {
+      return '<span class="ltr-inline" dir="ltr">' + part + "</span>";
+    });
+  }
   function mathTypeset(target) {
     if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
       window.MathJax.typesetPromise(target ? [target] : undefined).catch(function (error) { console.warn("MathJax rendering failed.", error); });
@@ -45,7 +274,7 @@
   function toast(message, error) {
     const node = document.createElement("div");
     node.className = "toast" + (error ? " error" : "");
-    node.textContent = message;
+    node.textContent = uiText(message);
     document.getElementById("toastRegion").appendChild(node);
     window.setTimeout(function () { node.remove(); }, 4200);
   }
@@ -69,6 +298,7 @@
     if (page === "learn") renderLearn();
     if (page === "flashcards") renderFlashcards();
     if (page === "practice") renderPractice();
+    applyLanguage();
     root.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -79,13 +309,14 @@
     const completed = progress.completedLectures.length + progress.completedSections.length;
     const total = data.noteCount || 23;
     const pct = Math.min(100, Math.round(completed / total * 100));
-    root.innerHTML = '<div class="dashboard-hero"><div class="circuit-orbit"></div><div class="hero-content"><div class="eyebrow">YOUR ELECTRIC CIRCUITS WORKSPACE</div><h1>Make every circuit<br>make sense.</h1><p>Your focused space to learn, practice, and feel exam-ready. One concept at a time.</p><div class="hero-actions"><button class="button button-primary" data-page="learn">Continue learning <span>↗</span></button><button class="button button-quiet" data-page="practice">Open practice hub</button></div></div><div class="countdown-card"><div class="countdown-title">TIME UNTIL YOUR EXAM</div><div class="countdown-units" id="countdownUnits"></div><div class="exam-details"><strong>' + escapeHtml(data.examDetails.course) + '</strong><div><span>Date</span><b>' + escapeHtml(data.examDetails.date) + '</b></div><div><span>Time</span><b>' + escapeHtml(data.examDetails.time) + '</b></div></div></div></div>' +
-      '<div class="stat-grid"><div class="stat-card"><div class="stat-icon">▤</div><div><strong>' + progress.completedLectures.length + '</strong><span>Lectures completed</span></div></div><div class="stat-card"><div class="stat-icon">▧</div><div><strong>' + progress.completedSections.length + '</strong><span>Sections completed</span></div></div><div class="stat-card"><div class="stat-icon">✓</div><div><strong>' + progress.solvedQuestions.length + '</strong><span>Questions solved</span></div></div><div class="stat-card"><div class="stat-icon">⌁</div><div><strong>' + pct + '%</strong><span>' + completed + ' of ' + total + ' course notes reviewed</span></div></div></div>' +
+    root.innerHTML = '<div class="dashboard-hero"><div class="circuit-orbit"></div><div class="hero-content"><div class="eyebrow">YOUR ELECTRIC CIRCUITS WORKSPACE</div><h1>Make every circuit<br>make sense.</h1><p>Your focused space to learn, practice, and feel exam-ready. One concept at a time.</p><div class="hero-actions"><button class="button button-primary" data-page="learn">Continue learning <span>↗</span></button><button class="button button-quiet" data-page="practice">Open practice hub</button></div></div><div class="countdown-card"><div class="countdown-title">TIME UNTIL YOUR EXAM</div><div class="countdown-units" id="countdownUnits"></div><div class="exam-details"><strong dir="ltr">' + escapeHtml(data.examDetails.course) + '</strong><div><span>Date</span><b dir="ltr">' + escapeHtml(data.examDetails.date) + '</b></div><div><span>Time</span><b dir="ltr">' + escapeHtml(data.examDetails.time) + '</b></div></div></div></div>' +
+      '<div class="stat-grid"><div class="stat-card"><div class="stat-icon">▤</div><div><strong>' + progress.completedLectures.length + '</strong><span>Lectures completed</span></div></div><div class="stat-card"><div class="stat-icon">▧</div><div><strong>' + progress.completedSections.length + '</strong><span>Sections completed</span></div></div><div class="stat-card"><div class="stat-icon">✓</div><div><strong>' + progress.solvedQuestions.length + '</strong><span>Questions solved</span></div></div><div class="stat-card"><div class="stat-icon">⌁</div><div><strong>' + pct + '%</strong><span>' + (language === "ar" ? completed + " من أصل " + total + " ملاحظة للمقرر تمت مراجعتها" : completed + " of " + total + " course notes reviewed") + '</span></div></div></div>' +
       '<div class="section-heading"><div><h2>Your study space</h2><p>Pick up where you left off.</p></div></div><div class="quick-grid">' +
       '<button class="quick-card" data-page="learn"><span class="quick-top"><span class="quick-icon">▤</span><span class="quick-arrow">↗</span></span><strong>Learn & understand</strong><small>Clear explanations, formulas, and worked examples.</small></button>' +
       '<button class="quick-card" data-page="flashcards"><span class="quick-top"><span class="quick-icon">▧</span><span class="quick-arrow">↗</span></span><strong>Recall with flashcards</strong><small>Quick practice for the essential laws and theorems.</small></button>' +
       '<button class="quick-card" data-page="practice"><span class="quick-top"><span class="quick-icon">⌁</span><span class="quick-arrow">↗</span></span><strong>Try-first practice</strong><small>Four focused collections. Solutions stay hidden until you ask.</small></button></div>' +
-      '<div class="dashboard-lower"><section class="panel"><div class="panel-title"><h3>Learning progress</h3><span>' + pct + '% COMPLETE</span></div><div class="topic-progress">' + data.lectures.map(function (lecture) { const done = progress.completedLectures.includes(lecture.id); return '<div class="topic-row"><div class="topic-row-label"><span>' + escapeHtml(lecture.title) + '</span><span>' + (done ? "Complete" : "Not started") + '</span></div><div class="progress-track"><span style="width:' + (done ? "100" : "0") + '%"></span></div></div>'; }).join("") + '</div></section><section class="panel"><div class="panel-title"><h3>Study activity</h3><span>THIS DEVICE</span></div><div class="recent-list">' + (completed ? '<div class="recent-item"><span class="recent-marker"></span><div><strong>Learning progress saved</strong><small>' + completed + " topic" + (completed === 1 ? "" : "s") + " marked complete</small></div></div>" : '<p class="empty-state">Your completed topics and practice will show up here.</p>') + '<div class="recent-item"><span class="recent-marker" style="background:var(--blue)"></span><div><strong>Course workspace ready</strong><small>' + data.lectures.length + ' starter lessons · ' + data.flashcards.length + ' flashcards</small></div></div></div></section></div>';
+      '<div class="dashboard-lower"><section class="panel"><div class="panel-title"><h3>Learning progress</h3><span>' + pct + '% COMPLETE</span></div><div class="topic-progress">' + data.lectures.map(function (source) { const lecture = localizeEntry(source, "lessons", source.id); const done = progress.completedLectures.includes(source.id); return '<div class="topic-row"><div class="topic-row-label"><span>' + formatContent(lecture.title) + '</span><span>' + (done ? "Complete" : "Not started") + '</span></div><div class="progress-track"><span style="width:' + (done ? "100" : "0") + '%"></span></div></div>'; }).join("") + '</div></section><section class="panel"><div class="panel-title"><h3>Study activity</h3><span>THIS DEVICE</span></div><div class="recent-list">' + (completed ? '<div class="recent-item"><span class="recent-marker"></span><div><strong>Learning progress saved</strong><small>' + completed + " topic" + (completed === 1 ? "" : "s") + " marked complete</small></div></div>" : '<p class="empty-state">Your completed topics and practice will show up here.</p>') + '<div class="recent-item"><span class="recent-marker" style="background:var(--blue)"></span><div><strong>Course workspace ready</strong><small>' + (language === "ar" ? data.lectures.length + " درساً تمهيدياً · " + data.flashcards.length + " بطاقة تعليمية" : data.lectures.length + " starter lessons · " + data.flashcards.length + " flashcards") + '</small></div></div></div></section></div>';
+    applyLanguage();
     startCountdown();
     mathTypeset(root);
   }
@@ -98,7 +329,8 @@
       const hours = Math.floor(diff / 3600000) % 24;
       const minutes = Math.floor(diff / 60000) % 60;
       const seconds = Math.floor(diff / 1000) % 60;
-      const values = [[days, "days"], [hours, "hrs"], [minutes, "min"], [seconds, "sec"]];
+      const units = language === "ar" ? ["يوم", "ساعة", "دقيقة", "ثانية"] : ["days", "hrs", "min", "sec"];
+      const values = [[days, units[0]], [hours, units[1]], [minutes, units[2]], [seconds, units[3]]];
       const container = document.getElementById("countdownUnits");
       if (container) container.innerHTML = values.map(function (unit) { return '<div class="countdown-unit"><strong>' + String(unit[0]).padStart(2, "0") + '</strong><span>' + unit[1] + "</span></div>"; }).join("");
     }
@@ -106,23 +338,30 @@
     countdownInterval = window.setInterval(tick, 1000);
   }
   function renderLearn() {
-    const lesson = data.lectures[state.learnIndex];
+    const sourceLesson = data.lectures[state.learnIndex];
+    const lesson = sourceLesson && localizeEntry(sourceLesson, "lessons", sourceLesson.id);
     if (!lesson) { root.innerHTML = "<p>No lesson data available.</p>"; return; }
     const completedList = lesson.sourceType === "section" ? progress.completedSections : progress.completedLectures;
     const done = completedList.includes(lesson.id);
     root.innerHTML = pageHeading("COURSE NOTES · STARTER COLLECTION", "Learn & understand", "Explore the core circuit methods with structured explanations and worked examples.") +
-      '<div class="learn-layout"><nav class="topic-list" aria-label="Lessons">' + data.lectures.map(function (entry, index) { return '<button class="topic-choice ' + (index === state.learnIndex ? "active" : "") + '" data-learn-index="' + index + '"><strong>' + escapeHtml(entry.title) + '</strong><small>' + escapeHtml(entry.lecture) + '</small></button>'; }).join("") + '</nav><article class="learn-article"><div class="article-meta"><span>' + escapeHtml(lesson.lecture) + '</span><span>COURSE NOTE</span></div><h2>' + escapeHtml(lesson.title) + '</h2><p class="learn-summary">' + escapeHtml(lesson.summary) + '</p>' + (lesson.image ? '<img class="article-image" src="' + escapeHtml(lesson.image) + '" alt="Course circuit diagram for ' + escapeHtml(lesson.title) + '" loading="lazy">' : "") +
-      lesson.sections.map(function (section) { return '<section class="lesson-block"><h3>' + escapeHtml(section.heading) + '</h3><p dir="auto">' + escapeHtml(section.body) + '</p>' + (section.formula ? '<div class="formula-box">$$' + section.formula + "$$</div>" : "") + "</section>"; }).join("") +
-      '<section class="example-card"><div class="eyebrow">SEPARATE FROM PRACTICE</div><h3>' + escapeHtml(lesson.example.title) + '</h3><p dir="auto">' + escapeHtml(lesson.example.body) + '</p><ol>' + lesson.example.steps.map(function (step) { return '<li dir="auto">' + escapeHtml(step) + "</li>"; }).join("") + '</ol></section><div class="article-actions"><button class="button button-primary" data-action="toggle-complete" data-lesson="' + escapeHtml(lesson.id) + '">' + (done ? "✓ Completed" : "Mark lesson complete") + '</button><button class="button" data-action="simple-explain" data-lesson="' + escapeHtml(lesson.id) + '">Explain more simply (AI) ↗</button><button class="button button-quiet" data-action="ask-lesson" data-lesson="' + escapeHtml(lesson.id) + '">Ask AI about this lesson</button></div><div class="question-meta" style="margin-top:12px">SOURCE: ' + escapeHtml(lesson.source) + "</div></article></div>";
+      '<div class="learn-layout"><nav class="topic-list" aria-label="Lessons">' + data.lectures.map(function (source, index) { const entry = localizeEntry(source, "lessons", source.id); return '<button class="topic-choice ' + (index === state.learnIndex ? "active" : "") + '" data-learn-index="' + index + '"><strong>' + formatContent(entry.title) + '</strong><small>' + formatContent(entry.lecture) + '</small></button>'; }).join("") + '</nav><article class="learn-article"><div class="article-meta"><span>' + formatContent(lesson.lecture) + '</span><span>COURSE NOTE</span></div><h2>' + formatContent(lesson.title) + '</h2><p class="learn-summary">' + formatContent(lesson.summary) + '</p>' + (lesson.image ? '<img class="article-image" dir="ltr" src="' + escapeHtml(lesson.image) + '" alt="Course circuit diagram for ' + escapeHtml(lesson.title) + '" loading="lazy">' : "") +
+      lesson.sections.map(function (section) { return '<section class="lesson-block"><h3>' + formatContent(section.heading) + '</h3><p dir="auto">' + formatContent(section.body) + '</p>' + (section.formula ? '<div class="formula-box" dir="ltr">$$' + section.formula + "$$</div>" : "") + "</section>"; }).join("") +
+      '<section class="example-card"><div class="eyebrow">SEPARATE FROM PRACTICE</div><h3>' + formatContent(lesson.example.title) + '</h3><p dir="auto">' + formatContent(lesson.example.body) + '</p><ol>' + lesson.example.steps.map(function (step) { return '<li dir="auto">' + formatContent(step) + "</li>"; }).join("") + '</ol></section><div class="article-actions"><button class="button button-primary" data-action="toggle-complete" data-lesson="' + escapeHtml(lesson.id) + '">' + (done ? "✓ Completed" : "Mark lesson complete") + '</button><button class="button" data-action="simple-explain" data-lesson="' + escapeHtml(lesson.id) + '">Explain more simply (AI) ↗</button><button class="button button-quiet" data-action="ask-lesson" data-lesson="' + escapeHtml(lesson.id) + '">Ask AI about this lesson</button></div><div class="question-meta" style="margin-top:12px">SOURCE: ' + escapeHtml(lesson.source) + "</div></article></div>";
+    applyLanguage();
     mathTypeset(root);
   }
   function renderFlashcards() {
-    const card = data.flashcards[state.flashIndex];
+    const sourceCard = data.flashcards[state.flashIndex];
+    const card = localizeEntry(sourceCard, "flashcards", sourceCard.id || String(state.flashIndex));
     root.innerHTML = pageHeading("ACTIVE RECALL · " + data.flashcards.length + " CARDS", "Flashcards", "Flip through essential laws, theorems, and formulas. Tap the card or press Enter to flip.") +
-      '<div class="flashcard-layout"><div class="flashcard-top"><span>FLASHCARD ' + String(state.flashIndex + 1).padStart(2, "0") + " / " + String(data.flashcards.length).padStart(2, "0") + '</span><span>◈ CORE CONCEPTS</span></div><div class="flashcard-scene" role="button" tabindex="0" aria-label="Flip flashcard"><div class="flashcard ' + (state.flipped ? "flipped" : "") + '"><div class="flash-face front"><span class="flash-index">QUESTION</span><div class="flash-symbol">?</div><h2>' + escapeHtml(card.front) + '</h2><span class="flash-hint">Click to reveal answer ↻</span></div><div class="flash-face back"><span class="flash-index">ANSWER</span><div class="flash-symbol">✓</div><p>' + escapeHtml(card.back) + '</p><span class="flash-hint">Click to flip back ↻</span></div></div></div><div class="flash-controls"><button class="button" data-action="flash-prev">← Previous</button><button class="button button-primary" data-action="flash-flip">Flip card</button><button class="button" data-action="flash-next">Next →</button></div><div class="flash-dots">' + data.flashcards.map(function (_, index) { return '<span class="flash-dot ' + (index === state.flashIndex ? "active" : "") + '"></span>'; }).join("") + "</div></div>";
+      '<div class="flashcard-layout"><div class="flashcard-top"><span>FLASHCARD ' + String(state.flashIndex + 1).padStart(2, "0") + " / " + String(data.flashcards.length).padStart(2, "0") + '</span><span>◈ CORE CONCEPTS</span></div><div class="flashcard-scene" role="button" tabindex="0" aria-label="Flip flashcard"><div class="flashcard ' + (state.flipped ? "flipped" : "") + '"><div class="flash-face front"><span class="flash-index">QUESTION</span><div class="flash-symbol">?</div><h2>' + formatContent(card.front) + '</h2><span class="flash-hint">Click to reveal answer ↻</span></div><div class="flash-face back"><span class="flash-index">ANSWER</span><div class="flash-symbol">✓</div><p>' + formatContent(card.back) + '</p><span class="flash-hint">Click to flip back ↻</span></div></div></div><div class="flash-controls"><button class="button" data-action="flash-prev">← Previous</button><button class="button button-primary" data-action="flash-flip">Flip card</button><button class="button" data-action="flash-next">Next →</button></div><div class="flash-dots">' + data.flashcards.map(function (_, index) { return '<span class="flash-dot ' + (index === state.flashIndex ? "active" : "") + '"></span>'; }).join("") + "</div></div>";
+    applyLanguage();
     mathTypeset(root);
   }
-  function getQuestions(tab) { return data.questions[tab] || []; }
+  function getQuestions(tab) {
+    const collection = tab === "bank" ? "questionBank" : tab === "exams" ? "pastExams" : tab;
+    return data.questions[collection] || [];
+  }
   function currentQuestion() {
     const questions = getQuestions(state.practiceTab);
     return questions[state.questionIndex] || questions[0];
@@ -145,17 +384,19 @@
     if (!question) markup += '<div class="panel empty-state">No questions in this collection yet. Add them in data.js or generate one with AI.</div>';
     else markup += renderQuestion(question, mock);
     root.innerHTML = markup;
+    applyLanguage();
     if (mock) startMockTimer();
     mathTypeset(root);
   }
   function renderQuestion(question, mock) {
+    question = localizeEntry(question, "questions", question.id);
     const key = state.practiceTab + ":" + question.id;
     const isRevealed = question.revealed || (mock && mock.submitted);
     const isGenerated = question.generated === true;
-    return '<article class="question-card"><div class="question-header"><div><div class="question-meta"><span>' + escapeHtml(question.topic) + '</span><span>·</span><span>' + escapeHtml(question.source || "AI-generated practice") + '</span></div><h2>' + escapeHtml(question.title) + '</h2></div><span class="question-badge">' + (isGenerated ? "AI GENERATED" : "TRY FIRST") + '</span></div><div class="question-prompt" dir="auto">' + escapeHtml(question.prompt) + '</div>' + (question.image ? '<img class="question-image" src="' + escapeHtml(question.image) + '" alt="Circuit diagram for ' + escapeHtml(question.title) + '" loading="lazy" onerror="this.hidden=true">' : "") +
-      '<section class="required-box"><h3>Required <span>/ المطاليب</span></h3><ul>' + (question.required || []).map(function (item) { return '<li dir="auto">' + escapeHtml(item) + "</li>"; }).join("") + "</ul></section>" +
+    return '<article class="question-card"><div class="question-header"><div><div class="question-meta"><span>' + formatContent(question.topic) + '</span><span>·</span><span>' + formatContent(question.source || "AI-generated practice") + '</span></div><h2>' + formatContent(question.title) + '</h2></div><span class="question-badge">' + (isGenerated ? "AI GENERATED" : "TRY FIRST") + '</span></div><div class="question-prompt" dir="auto">' + formatContent(question.prompt) + '</div>' + (question.image ? '<img class="question-image" dir="ltr" src="' + escapeHtml(question.image) + '" alt="Circuit diagram for ' + escapeHtml(question.title) + '" loading="lazy" onerror="this.hidden=true">' : "") +
+      '<section class="required-box"><h3>Required <span>/ المطاليب</span></h3><ul>' + (question.required || []).map(function (item) { return '<li dir="auto">' + formatContent(item) + "</li>"; }).join("") + "</ul></section>" +
       '<div class="scratch-area"><label for="scratch-' + escapeHtml(question.id) + '">Your working / scratchpad</label><textarea id="scratch-' + escapeHtml(question.id) + '" data-scratch-key="' + escapeHtml(key) + '" placeholder="Write your setup, equations, or notes here...">' + escapeHtml(scratch[key] || "") + '</textarea><div class="scratch-saved">Saved automatically on this device</div></div>' +
-      '<div class="solution-wrap">' + (isRevealed ? '<section class="solution-details"><h3>Solution & answer</h3><ol>' + (question.solution || []).map(function (step) { return '<li dir="auto">' + escapeHtml(step) + "</li>"; }).join("") + "</ol></section>" : '<button class="button button-primary" data-action="show-solution" data-question="' + escapeHtml(question.id) + '">Show Solution / إظهار الحل</button>') + '</div><div class="question-actions"><button class="button button-small" data-action="mark-solved" data-question="' + escapeHtml(question.id) + '">' + (progress.solvedQuestions.includes(question.id) ? "✓ Marked solved" : "Mark as solved") + "</button>" + (state.practiceTab === "sections" ? '<button class="button button-small" data-action="mark-section" data-question="' + escapeHtml(question.id) + '">' + (progress.completedSections.includes(question.id) ? "✓ Section reviewed" : "Mark section complete") + "</button>" : "") + '<button class="button button-small" data-action="ask-question" data-question="' + escapeHtml(question.id) + '">Ask AI about this problem ↗</button>' +
+      '<div class="solution-wrap">' + (isRevealed ? '<section class="solution-details"><h3>Solution & answer</h3><ol>' + (question.solution || []).map(function (step) { return '<li dir="auto">' + formatContent(step) + "</li>"; }).join("") + "</ol></section>" : '<button class="button button-primary" data-action="show-solution" data-question="' + escapeHtml(question.id) + '">Show Solution / إظهار الحل</button>') + '</div><div class="question-actions"><button class="button button-small" data-action="mark-solved" data-question="' + escapeHtml(question.id) + '">' + (progress.solvedQuestions.includes(question.id) ? "✓ Marked solved" : "Mark as solved") + "</button>" + (state.practiceTab === "sections" ? '<button class="button button-small" data-action="mark-section" data-question="' + escapeHtml(question.id) + '">' + (progress.completedSections.includes(question.id) ? "✓ Section reviewed" : "Mark section complete") + "</button>" : "") + '<button class="button button-small" data-action="ask-question" data-question="' + escapeHtml(question.id) + '">Ask AI about this problem ↗</button>' +
       (getQuestions(state.practiceTab).length > 1 ? '<button class="button button-small button-quiet" data-action="next-question">Next problem →</button>' : "") + "</div></article>";
   }
   function startMockTimer() {
@@ -234,7 +475,7 @@
     const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ contents: contents, systemInstruction: { parts: [{ text: data.aiCourseContext + " Respond in clear Arabic with English technical terms as appropriate. Be accurate, concise, and do not invent facts missing from the source." }] }, generationConfig: { temperature: 0.55 } })
+      body: JSON.stringify({ contents: contents, systemInstruction: { parts: [{ text: data.aiCourseContext + (language === "ar" ? " Respond in clear Arabic with English technical terms as appropriate." : " Respond in clear English.") + " Be accurate, concise, and do not invent facts missing from the source." }] }, generationConfig: { temperature: 0.55 } })
     });
     let result;
     try { result = await response.json(); } catch (error) { throw new Error("Gemini returned an unreadable response. Check your connection and try again."); }
@@ -272,7 +513,7 @@
     };
     input.value = "";
     addMessage(prompt, "user");
-    const pending = addMessage("Thinking through the course method…", "pending");
+    const pending = addMessage(uiText("Thinking through the course method…"), "pending");
     try {
       const reply = await gemini("Course context:\n" + state.chatContext + "\n\nStudent question:\n" + prompt, state.chatHistory);
       pending.remove();
@@ -285,6 +526,7 @@
     }
   }
   async function explainSimply(lesson) {
+    lesson = localizeEntry(lesson, "lessons", lesson.id);
     const context = lesson.title + "\n" + lesson.summary + "\n" + lesson.sections.map(function (section) { return section.heading + ": " + section.body + (section.formula ? " Formula: " + section.formula : ""); }).join("\n");
     openChat(context, "Explaining simply: " + lesson.title);
     document.getElementById("chatInput").value = "Explain this lesson more simply, one idea at a time, and give a small example.";
@@ -304,28 +546,34 @@
     const existing = getQuestions(tab);
     const context = existing.map(function (question) { return question.title + ": " + question.prompt + " Required: " + question.required.join("; "); }).join("\n");
     button.disabled = true;
-    button.textContent = "Creating a problem…";
+    button.textContent = uiText("Creating a problem…");
     try {
-      const output = await gemini("Create ONE new original practice problem for the " + label + " collection, on the same current course topic. Do not copy the existing problem. Use only the course methods below. Include clear given values and enough data to solve. Return JSON only with keys title, topic, prompt, required (array of 2-4 strings), solution (array of short ordered strings). Keep solution out of the prompt. Existing topic examples:\n" + context, []);
+      const instruction = language === "ar"
+        ? "أنشئ مسألة تدريبية أصلية واحدة بالعربية لمجموعة " + label + " عن موضوع المقرر الحالي. لا تنسخ المسائل الموجودة. استخدم طرق المقرر فقط واذكر المعطيات بوضوح. أعد JSON فقط بمفاتيح title وtopic وprompt وrequired (مصفوفة من 2 إلى 4 عناصر) وsolution (مصفوفة خطوات قصيرة مرتبة). أبق الحل خارج نص السؤال. أمثلة الموضوعات:\n"
+        : "Create ONE new original practice problem for the " + label + " collection, on the same current course topic. Do not copy the existing problem. Use only the course methods below. Include clear given values and enough data to solve. Return JSON only with keys title, topic, prompt, required (array of 2-4 strings), solution (array of short ordered strings). Keep solution out of the prompt. Existing topic examples:\n";
+      const output = await gemini(instruction + context, []);
       const item = parseJsonPayload(output);
       if (typeof item.title !== "string" || typeof item.prompt !== "string" || !Array.isArray(item.required) || !item.required.length || !Array.isArray(item.solution) || !item.solution.length) throw new Error("Generated problem is missing a required field. Try again.");
       item.id = "ai-" + Date.now();
       item.generated = true;
-      item.source = "AI-generated · " + label;
+      item.source = language === "ar" ? "مولّد بالذكاء الاصطناعي · " + (UI_AR[label] || label) : "AI-generated · " + label;
       item.revealed = false;
       existing.push(item);
       state.questionIndex = existing.length - 1;
       renderPractice();
       toast("A new try-first problem is ready. Its solution is hidden.");
-    } catch (error) { toast(error.message, true); button.disabled = false; button.textContent = "✦ Generate Extra Question"; }
+    } catch (error) { toast(error.message, true); button.disabled = false; button.textContent = uiText("✦ Generate Extra Question"); }
   }
   async function generateMock(button) {
-    const existing = data.questions.exams;
+    const existing = data.questions.pastExams;
     const sourceQuestions = existing.map(function (question) { return question.title + "\n" + question.prompt + "\nRequired: " + question.required.join("; "); }).join("\n\n");
     button.disabled = true;
-    button.textContent = "Building your exam…";
+    button.textContent = uiText("Building your exam…");
     try {
-      const output = await gemini("Generate a full 5-question timed mock exam modeled on this Electric Circuits course and the past-exam/question-bank style. It must cover a reasonable mix of KCL/nodal, KVL/mesh, Thevenin, power/sign convention, and sinusoidal impedance where appropriate. Every question must have enough explicit numerical information to solve without an unavailable diagram. Return JSON only: {\"title\":\"...\",\"duration\":45,\"questions\":[{\"title\":\"...\",\"topic\":\"...\",\"prompt\":\"...\",\"required\":[\"...\"],\"solution\":[\"...\"]}]}. Solutions must be stepwise, and not embedded in prompts. Course examples:\n" + sourceQuestions, []);
+      const instruction = language === "ar"
+        ? "أنشئ اختباراً تجريبياً كاملاً من 5 مسائل باللغة العربية ومؤقتاً، مستوحى من هذا المقرر ونمط الاختبارات وبنك الأسئلة. غطِّ KCL/Nodal وKVL/Mesh وThevenin والقدرة/اتفاقية الإشارة وممانعة التيار المتردد عند الملاءمة. يجب أن تتضمن كل مسألة بيانات رقمية كافية للحل. أعد JSON فقط بالشكل {\"title\":\"...\",\"duration\":45,\"questions\":[{\"title\":\"...\",\"topic\":\"...\",\"prompt\":\"...\",\"required\":[\"...\"],\"solution\":[\"...\"]}]}. اجعل الحلول متسلسلة ولا تضعها في نص السؤال. أمثلة المقرر:\n"
+        : "Generate a full 5-question timed mock exam modeled on this Electric Circuits course and the past-exam/question-bank style. It must cover a reasonable mix of KCL/nodal, KVL/mesh, Thevenin, power/sign convention, and sinusoidal impedance where appropriate. Every question must have enough explicit numerical information to solve without an unavailable diagram. Return JSON only: {\"title\":\"...\",\"duration\":45,\"questions\":[{\"title\":\"...\",\"topic\":\"...\",\"prompt\":\"...\",\"required\":[\"...\"],\"solution\":[\"...\"]}]}. Solutions must be stepwise, and not embedded in prompts. Course examples:\n";
+      const output = await gemini(instruction + sourceQuestions, []);
       const exam = parseJsonPayload(output);
       if (!Array.isArray(exam.questions) || exam.questions.length !== 5 || exam.questions.some(function (q) { return typeof q.prompt !== "string" || !Array.isArray(q.required) || !q.required.length || !Array.isArray(q.solution) || !q.solution.length; })) {
         throw new Error("The generated mock exam did not contain five complete questions. Please try again.");
@@ -335,7 +583,7 @@
       exam.submitted = false;
       exam.endsAt = Date.now() + exam.duration * 60000;
       state.mock = exam;
-      data.questions.exams = exam.questions.map(function (question, index) {
+      data.questions.pastExams = exam.questions.map(function (question, index) {
         question.id = "mock-q-" + index;
         question.topic = question.topic || "Mock Exam";
         question.source = "AI Mock Exam";
@@ -344,20 +592,20 @@
         return question;
       });
       state.questionIndex = 0;
-      saveJson(KEYS.mock, { id: exam.id, title: exam.title, duration: exam.duration, endsAt: exam.endsAt, submitted: false, questions: data.questions.exams });
+      saveJson(KEYS.mock, { id: exam.id, title: exam.title, duration: exam.duration, endsAt: exam.endsAt, submitted: false, questions: data.questions.pastExams });
       renderPractice();
       toast("Your 5-question mock exam is ready. Timer started.");
-    } catch (error) { toast(error.message, true); button.disabled = false; button.textContent = "✦ Generate Mock Exam (AI)"; }
+    } catch (error) { toast(error.message, true); button.disabled = false; button.textContent = uiText("✦ Generate Mock Exam (AI)"); }
   }
   function init() {
     const savedTheme = localStorage.getItem(KEYS.theme) || "dark";
     document.documentElement.dataset.theme = savedTheme;
     document.getElementById("themeIcon").textContent = savedTheme === "dark" ? "☼" : "☾";
-    document.getElementById("todayLabel").textContent = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date()).toUpperCase();
+    document.getElementById("todayLabel").textContent = new Intl.DateTimeFormat(language === "ar" ? "ar" : "en", { weekday: "short", month: "short", day: "numeric" }).format(new Date()).toUpperCase();
     const savedMock = loadJson(KEYS.mock, null);
     if (savedMock && !savedMock.submitted && Array.isArray(savedMock.questions) && savedMock.questions.length === 5 && savedMock.endsAt > Date.now()) {
       state.mock = savedMock;
-      data.questions.exams = savedMock.questions;
+      data.questions.pastExams = savedMock.questions;
     } else if (savedMock) localStorage.removeItem(KEYS.mock);
     updateProgress();
     renderDashboard();
@@ -380,6 +628,16 @@
       if (target.dataset.learnIndex != null) { state.learnIndex = Number(target.dataset.learnIndex); renderLearn(); return; }
       const action = target.dataset.action;
       if (action === "settings") openSettings();
+      if (action === "language") {
+        language = language === "en" ? "ar" : "en";
+        localStorage.setItem(KEYS.language, language);
+        document.getElementById("todayLabel").textContent = new Intl.DateTimeFormat(language === "ar" ? "ar" : "en", { weekday: "short", month: "short", day: "numeric" }).format(new Date()).toUpperCase();
+        if (state.page === "dashboard") renderDashboard();
+        if (state.page === "learn") renderLearn();
+        if (state.page === "flashcards") renderFlashcards();
+        if (state.page === "practice") renderPractice();
+        applyLanguage();
+      }
       if (action === "theme") {
         const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
         document.documentElement.dataset.theme = theme;
@@ -400,12 +658,18 @@
       if (action === "close-chat") document.getElementById("chatDialog").close();
       if (action === "ask-question") {
         const question = getQuestions(state.practiceTab).find(function (item) { return item.id === target.dataset.question; });
-        if (question) openChat(question.title + "\n" + question.prompt + "\nRequired: " + question.required.join("; ") + (question.revealed ? "\nSolution: " + question.solution.join("\n") : "\nSolution is currently hidden. Do not reveal it unless the student specifically asks."), question.title + " · " + question.topic);
+        if (question) {
+          const localized = localizeEntry(question, "questions", question.id);
+          openChat(localized.title + "\n" + localized.prompt + "\nRequired: " + localized.required.join("; ") + (question.revealed ? "\nSolution: " + localized.solution.join("\n") : "\nSolution is currently hidden. Do not reveal it unless the student specifically asks."), localized.title + " · " + localized.topic);
+        }
       }
       if (action === "ask-lesson" || action === "simple-explain") {
         const lesson = data.lectures.find(function (item) { return item.id === target.dataset.lesson; });
         if (lesson && action === "simple-explain") explainSimply(lesson);
-        if (lesson && action === "ask-lesson") openChat(lesson.title + "\n" + lesson.sections.map(function (section) { return section.heading + ": " + section.body + (section.formula ? " Formula: " + section.formula : ""); }).join("\n"), lesson.title + " · " + lesson.lecture);
+        if (lesson && action === "ask-lesson") {
+          const localized = localizeEntry(lesson, "lessons", lesson.id);
+          openChat(localized.title + "\n" + localized.sections.map(function (section) { return section.heading + ": " + section.body + (section.formula ? " Formula: " + section.formula : ""); }).join("\n"), localized.title + " · " + localized.lecture);
+        }
       }
     });
 
@@ -428,13 +692,13 @@
       const value = document.getElementById("apiKeyInput").value.trim();
       if (value) localStorage.setItem(KEYS.apiKey, value);
       else localStorage.removeItem(KEYS.apiKey);
-      document.getElementById("settingsStatus").textContent = "Preferences saved on this device.";
+      document.getElementById("settingsStatus").textContent = uiText("Preferences saved on this device.");
       toast("AI preferences saved.");
     });
     document.getElementById("removeApiKey").addEventListener("click", function () {
       localStorage.removeItem(KEYS.apiKey);
       document.getElementById("apiKeyInput").value = "";
-      document.getElementById("settingsStatus").textContent = "API key removed from this device.";
+      document.getElementById("settingsStatus").textContent = uiText("API key removed from this device.");
     });
     document.getElementById("chatForm").addEventListener("submit", askChat);
     document.getElementById("settingsDialog").addEventListener("click", function (event) { if (event.target === this) this.close(); });
