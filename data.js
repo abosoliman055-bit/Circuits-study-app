@@ -399,6 +399,13 @@ window.CircuitsData = {
         required: ["Find the total impedance and load-current phasor.", "Find the load voltage and its average and reactive power.", "Find the average and reactive power supplied by the source."],
         image: "assets/practice/question-only/Circuits_Week11_Lecture-11_load-circuit.png",
         solution: ["$Z_T=(39+j26)+(1+j4)=40+j30\\,\\Omega$ and $I_L=250/(40+j30)=5\\angle-36.87^\\circ\\,\\mathrm{A}$.", "$V_L=I_L(39+j26)=234.36\\angle-3.18^\\circ\\,\\mathrm{V}$; $P_L=975\\,\\mathrm{W}$ and $Q_L=650\\,\\mathrm{var}$.", "The source supplies $P_s=1000\\,\\mathrm{W}$ and $Q_s=750\\,\\mathrm{var}$."]
+      },
+      {
+        id: "lecture6-thevenin-max-power", title: "Thevenin current and maximum power transfer", topic: "Lecture 6 · Thevenin's Theorem", source: "Circuits_Week6_Lecture-6.md",
+        prompt: "A Thevenin equivalent has $V_{Th}=35\\,\\mathrm{V}$ and $R_{Th}=15\\,\\Omega$. With a $20\\,\\Omega$ load connected, find the load current. Then find the load resistance and maximum power for maximum power transfer.",
+        required: ["Calculate the current through the $20\\,\\Omega$ load.", "Determine the load resistance for maximum power.", "Calculate the maximum load power."],
+        image: null,
+        solution: ["$I_{20\\Omega}=35/(15+20)=1\\,\\mathrm{A}$.", "Maximum power occurs at $R_L=R_{Th}=15\\,\\Omega$.", "$P_{max}=V_{Th}^2/(4R_{Th})=35^2/(4\\cdot15)\\approx20.42\\,\\mathrm{W}$."]
       }
     ],
     sections: [
@@ -492,6 +499,48 @@ window.CircuitsData = {
         required: ["Transcribe the problem from the scan.", "Identify the relevant circuit method and unknowns.", "Solve and verify using the displayed references."],
         image: null,
         solution: ["No reliable problem text was extracted from this section. Do not infer the diagram values from the page title.", "Read the source image, then write the equations using the matching course law.", "Substitute the source values and verify units and reference signs."]
+      },
+      {
+        id: "section9-ac-parameters", title: "Section 9 · AC parameters and instantaneous current", topic: "Sections · Sinusoids and Phasors", source: "Circuits_Week11_ Section 9.md",
+        prompt: "For $i(t)=141.4\\sin(314t)\\,\\mathrm{A}$, find the maximum current, frequency, period, and instantaneous current at $t=3\\,\\mathrm{ms}$.",
+        required: ["Identify the maximum current and angular frequency.", "Calculate the frequency and period.", "Evaluate the instantaneous current at $t=3\\,\\mathrm{ms}$."],
+        image: null,
+        solution: ["$I_m=141.4\\,\\mathrm{A}$ and $\\omega=314\\,\\mathrm{rad/s}$.", "$f=\\omega/(2\\pi)\\approx49.97\\,\\mathrm{Hz}$ and $T=1/f\\approx0.0200\\,\\mathrm{s}$.", "$i(0.003)=141.4\\sin(314\\cdot0.003)\\approx114.4\\,\\mathrm{A}$."]
+      },
+      {
+        id: "circuits-week11-p11-ex", title: "Pure inductive coil analysis", topic: "Sections · AC Circuits and Phasors", source: "Circuits_Week11_ Section 9.md · Page 11",
+        prompt: "A pure inductive coil draws $10\\,\\mathrm{A_{rms}}$ from a $230\\,\\mathrm{V_{rms}}$, $50\\,\\mathrm{Hz}$ supply. Find its inductive reactance and inductance, then write the voltage and current in the time domain. Take the supply voltage as the sine reference.",
+        required: ["Find the inductive reactance $X_L$.", "Find the inductance $L$.", "Write the time-domain voltage and current."],
+        image: null,
+        solution: ["$X_L=V_{rms}/I_{rms}=230/10=23\\,\\Omega$.", "$L=X_L/(2\\pi f)=23/(2\\pi\\cdot50)\\approx0.0732\\,\\mathrm{H}$.", "$v(t)=230\\sqrt2\\sin(314t)\\,\\mathrm{V}$ and $i(t)=10\\sqrt2\\sin(314t-90^\\circ)\\,\\mathrm{A}$."]
+      },
+      {
+        id: "circuits-week11-p12-ex", title: "Capacitor circuit analysis", topic: "Sections · AC Circuits and Phasors", source: "Circuits_Week11_ Section 9.md · Page 12",
+        prompt: "A $318\\,\\mu\\mathrm{F}$ capacitor is connected across a $230\\,\\mathrm{V_{rms}}$, $50\\,\\mathrm{Hz}$ supply. Find its capacitive reactance and RMS current, then write the voltage and current in the time domain. Take the supply voltage as the sine reference.",
+        required: ["Find the capacitive reactance $X_C$.", "Find the RMS current.", "Write the time-domain voltage and current."],
+        image: null,
+        solution: ["$X_C=1/(2\\pi fC)=1/(2\\pi\\cdot50\\cdot318\\,\\mu\\mathrm{F})\\approx10.01\\,\\Omega$.", "$I_{rms}=230/X_C\\approx22.98\\,\\mathrm{A}$.", "$v(t)=230\\sqrt2\\sin(314t)\\,\\mathrm{V}$ and $i(t)=22.98\\sqrt2\\sin(314t+90^\\circ)\\,\\mathrm{A}$."]
+      },
+      {
+        id: "circuits-week13-prob1", title: "Parallel RLC circuit analysis", topic: "Section 11 · AC Circuits", source: "Circuits_Week13_Section_11.pdf",
+        prompt: "A parallel RLC circuit has $R=100\\,\\Omega$, $L=20\\,\\mathrm{mH}$, and $C=10\\,\\mu\\mathrm{F}$. It is supplied with $35\\,\\mathrm{V_{rms}}$ at $500\\,\\mathrm{Hz}$. Find the total impedance, supply current, branch currents, and complex power.",
+        required: ["Calculate the total equivalent impedance.", "Calculate the supply current and each branch current.", "Find the real power $P$, reactive power $Q$, and apparent power $|S|$."],
+        image: null,
+        solution: ["At $\\omega=2\\pi(500)$, $Y=1/R+1/(j\\omega L)+j\\omega C$; therefore $Z_{eq}=1/Y\\approx54.21\\angle-57.17^\\circ\\,\\Omega$.", "$I_s=35/Z_{eq}\\approx0.6456\\angle57.17^\\circ\\,\\mathrm{A}$. The branch currents are $I_R=0.350\\angle0^\\circ\\,\\mathrm{A}$, $I_L=0.557\\angle-90^\\circ\\,\\mathrm{A}$, and $I_C=1.100\\angle90^\\circ\\,\\mathrm{A}$.", "$S=VI_s^*\\approx12.25-j18.99\\,\\mathrm{VA}$, so $P=12.25\\,\\mathrm{W}$, $Q=-18.99\\,\\mathrm{var}$ (capacitive), and $|S|\\approx22.60\\,\\mathrm{VA}$."]
+      },
+      {
+        id: "section11-prob2", title: "Section 11 · Parallel AC circuit analysis", topic: "Section 11 · AC Circuits", source: "Circuits_Week13_Section_11.pdf",
+        prompt: "A parallel circuit has two branches: branch 1 is $100\\,\\Omega$ in series with $1\\,\\mathrm{H}$, and branch 2 is $50\\,\\Omega$ in series with $79.5\\,\\mu\\mathrm{F}$. The circuit is connected to a $200\\,\\mathrm{V_{rms}}$, $50\\,\\mathrm{Hz}$ source. Find the branch currents, total current, power factor, and total power.",
+        required: ["Find the current in each branch.", "Find the total source current.", "Find the total power factor and state whether it is leading or lagging.", "Find the total real, reactive, and apparent power."],
+        image: null,
+        solution: ["$I_1=200/(100+j314.16)\\approx0.607\\angle-72.34^\\circ\\,\\mathrm{A}$ and $I_2=200/(50-j40.05)\\approx3.122\\angle38.69^\\circ\\,\\mathrm{A}$.", "$I_T=I_1+I_2\\approx2.959\\angle27.66^\\circ\\,\\mathrm{A}$.", "$pf=\\cos(27.66^\\circ)\\approx0.886$ leading.", "$S=V I_T^*\\approx524.23-j274.72\\,\\mathrm{VA}$, so $P\\approx524.23\\,\\mathrm{W}$, $Q\\approx-274.72\\,\\mathrm{var}$, and $|S|\\approx591.85\\,\\mathrm{VA}$."]
+      },
+      {
+        id: "sec2-page9-element-power", title: "Section 2 · Power balance in a five-element circuit", topic: "Sections · Power and Passive Sign Convention", source: "Sec 2.md · Page 9",
+        prompt: "In a five-element circuit, $p_1=-205\\,\\mathrm{W}$, $p_2=60\\,\\mathrm{W}$, $p_4=45\\,\\mathrm{W}$, and $p_5=30\\,\\mathrm{W}$. Use power balance to find whether element 3 receives or delivers power, and determine its power.",
+        required: ["Apply conservation of power to the five elements.", "Determine the sign and magnitude of $p_3$.", "State whether element 3 absorbs or delivers power."],
+        image: null,
+        solution: ["The algebraic sum of element powers is zero: $p_1+p_2+p_3+p_4+p_5=0$.", "$p_3=-(-205+60+45+30)=70\\,\\mathrm{W}$.", "The positive sign means element 3 absorbs (receives) $70\\,\\mathrm{W}$."]
       }
     ],
     questionBank: [
@@ -945,6 +994,22 @@ window.CircuitsData = {
             { symbol: "φ", meaning: { en: "Phase angle between voltage and current [°]", ar: "زاوية الطور بين الجهد والتيار [°]" } }
           ],
           tip: { en: "Use the triangle to relate real, reactive, and apparent power; check whether the load is leading or lagging.", ar: "استخدم المثلث لربط القدرة الفعالة وغير الفعالة والظاهرية، وحدد إن كان الحمل متقدماً أو متأخراً." }
+        }
+      ]
+    },
+    {
+      id: "resistor-combinations",
+      title: { en: "Resistor Combinations", ar: "توصيلات المقاومات" },
+      formulas: [
+        {
+          title: { en: "Equivalent resistance in series", ar: "المقاومة المكافئة للتوصيل على التوالي" },
+          equation: "R_{eq} = \\sum_{k=1}^{n} R_k",
+          symbols: [
+            { symbol: "Req", meaning: { en: "Equivalent resistance [Ω]", ar: "المقاومة المكافئة [Ω]" } },
+            { symbol: "Rk", meaning: { en: "Resistance of series element k [Ω]", ar: "مقاومة العنصر رقم k في التوصيل على التوالي [Ω]" } },
+            { symbol: "n", meaning: { en: "Number of series resistors", ar: "عدد المقاومات المتصلة على التوالي" } }
+          ],
+          tip: { en: "Use only when the resistors share one series path; the same current flows through each resistor.", ar: "استخدمها عندما تكون المقاومات في مسار توالٍ واحد؛ فالتيار نفسه يمر في كل مقاومة." }
         }
       ]
     }
