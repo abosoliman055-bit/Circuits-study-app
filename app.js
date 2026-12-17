@@ -12,7 +12,8 @@
     flipped: false,
     mock: null,
     chatContext: null,
-    chatHistory: []
+    chatHistory: [],
+    hints: {}
   };
   const KEYS = {
     progress: "circuits-study-progress-v1",
@@ -31,6 +32,13 @@
     "Warm Amber": "كهرماني دافئ",
     "Clean Light": "فاتح نقي",
     "Choose a color theme": "اختر سمة الألوان",
+    "Print / Save PDF": "طباعة / حفظ PDF",
+    "Ask AI for a Hint": "اطلب تلميحاً من الذكاء الاصطناعي",
+    "AI Hint": "تلميح الذكاء الاصطناعي",
+    "Add a Google Gemini API key to get a hint.": "أضف مفتاح Google Gemini API للحصول على تلميح.",
+    "Open AI settings": "افتح إعدادات الذكاء الاصطناعي",
+    "Getting a hint…": "جارٍ إعداد تلميح…",
+    "Could not get a hint:": "تعذّر الحصول على تلميح:",
     "Switch to light mode": "التبديل إلى الوضع الفاتح",
     "Switch to dark mode": "التبديل إلى الوضع الداكن",
     "WORKSPACE": "مساحة الدراسة",
@@ -410,7 +418,7 @@
       }).join("");
       return '<section class="formula-group" data-formula-group><h3 class="formula-group-title">' + escapeHtml(group.title[language]) + '</h3><div class="formula-grid">' + cards + '</div></section>';
     }).join("");
-    return '<section class="formula-library" aria-labelledby="formulaLibraryTitle"><div class="formula-library-heading"><div><div class="eyebrow">' + (arabic ? "مرجع سريع" : "QUICK REFERENCE") + '</div><h2 id="formulaLibraryTitle">' + (arabic ? "القوانين والمعادلات" : "Formulas & Laws") + '</h2><p>' + (arabic ? "معادلات مرتبة حسب الموضوع، مع تعريف الرموز ونصيحة سريعة." : "Equations grouped by topic, with symbol definitions and a quick usage tip.") + '</p></div><span class="formula-total" data-formula-count>' + (arabic ? total + " معادلة" : total + (total === 1 ? " formula" : " formulas")) + '</span></div><label class="formula-search-wrap"><span aria-hidden="true">⌕</span><input id="formulaSearch" type="search" autocomplete="off" placeholder="' + (arabic ? "ابحث عن قانون أو موضوع مثل Thevenin أو Power أو Delta..." : "Search a law or topic, e.g. Thevenin, Power, or Delta...") + '" aria-label="' + (arabic ? "ابحث في القوانين والمعادلات" : "Search formulas and laws") + '"></label><div class="formula-groups">' + groups + '</div><p class="formula-empty" hidden>' + (arabic ? "لا توجد معادلات مطابقة. جرّب كلمة أخرى." : "No matching formulas. Try another search.") + '</p></section>';
+    return '<section class="formula-library" aria-labelledby="formulaLibraryTitle"><div class="formula-library-heading"><div><div class="eyebrow">' + (arabic ? "مرجع سريع" : "QUICK REFERENCE") + '</div><h2 id="formulaLibraryTitle">' + (arabic ? "القوانين والمعادلات" : "Formulas & Laws") + '</h2><p>' + (arabic ? "معادلات مرتبة حسب الموضوع، مع تعريف الرموز ونصيحة سريعة." : "Equations grouped by topic, with symbol definitions and a quick usage tip.") + '</p></div><div class="formula-library-tools"><span class="formula-total" data-formula-count>' + (arabic ? total + " معادلة" : total + (total === 1 ? " formula" : " formulas")) + '</span><button class="button button-small formula-print-button" data-action="print-formulas">' + (arabic ? "طباعة / حفظ PDF" : "Print / Save PDF") + '</button></div></div><label class="formula-search-wrap"><span aria-hidden="true">⌕</span><input id="formulaSearch" type="search" autocomplete="off" placeholder="' + (arabic ? "ابحث عن قانون أو موضوع مثل Thevenin أو Power أو Delta..." : "Search a law or topic, e.g. Thevenin, Power, or Delta...") + '" aria-label="' + (arabic ? "ابحث في القوانين والمعادلات" : "Search formulas and laws") + '"></label><div class="formula-groups">' + groups + '</div><p class="formula-empty" hidden>' + (arabic ? "لا توجد معادلات مطابقة. جرّب كلمة أخرى." : "No matching formulas. Try another search.") + '</p></section>';
   }
   function renderFlashcards() {
     const sourceCard = data.flashcards[state.flashIndex];
@@ -455,8 +463,18 @@
     const key = state.practiceTab + ":" + question.id;
     const isRevealed = question.revealed || (mock && mock.submitted);
     const isGenerated = question.generated === true;
+    const hint = state.hints[key];
+    const hintVisible = hint && hint.language === language;
+    const hintContent = !hintVisible ? "" : hint.status === "missing-key"
+      ? '<p dir="auto">' + uiText("Add a Google Gemini API key to get a hint.") + '</p><button class="button button-small" data-action="settings">' + uiText("Open AI settings") + "</button>"
+      : hint.status === "loading"
+        ? '<p dir="auto">' + uiText("Getting a hint…") + "</p>"
+        : hint.status === "error"
+          ? '<p dir="auto">' + uiText("Could not get a hint:") + " " + formatContent(hint.message) + "</p>"
+          : '<p dir="auto">' + formatContent(hint.text) + "</p>";
+    const hintMarkup = !isRevealed ? '<div class="hint-tools"><button class="button button-small" data-action="ask-hint" data-question="' + escapeHtml(question.id) + '"' + (hintVisible && hint.status === "loading" ? " disabled" : "") + '>' + (hintVisible && hint.status === "loading" ? uiText("Getting a hint…") : uiText("Ask AI for a Hint")) + '</button>' + (hintVisible ? '<details class="hint-box" open><summary>' + uiText("AI Hint") + '</summary><div class="hint-content">' + hintContent + "</div></details>" : "") + "</div>" : "";
     return '<article class="question-card"><div class="question-header"><div><div class="question-meta"><span>' + formatContent(question.topic) + '</span><span>·</span><span>' + formatContent(question.source || "AI-generated practice") + '</span></div><h2>' + formatContent(question.title) + '</h2></div><span class="question-badge">' + (isGenerated ? "AI GENERATED" : "TRY FIRST") + '</span></div><div class="question-prompt" dir="auto">' + formatContent(question.prompt) + '</div>' + (question.image ? '<img class="question-image" dir="ltr" src="' + escapeHtml(question.image) + '" alt="Circuit diagram for ' + escapeHtml(question.title) + '" loading="lazy" onerror="this.hidden=true">' : "") +
-      '<section class="required-box"><h3>Required <span>/ المطاليب</span></h3><ul>' + (question.required || []).map(function (item) { return '<li dir="auto">' + formatContent(item) + "</li>"; }).join("") + "</ul></section>" +
+      hintMarkup + '<section class="required-box"><h3>Required <span>/ المطاليب</span></h3><ul>' + (question.required || []).map(function (item) { return '<li dir="auto">' + formatContent(item) + "</li>"; }).join("") + "</ul></section>" +
       '<div class="scratch-area"><label for="scratch-' + escapeHtml(question.id) + '">Your working / scratchpad</label><textarea id="scratch-' + escapeHtml(question.id) + '" data-scratch-key="' + escapeHtml(key) + '" placeholder="Write your setup, equations, or notes here...">' + escapeHtml(scratch[key] || "") + '</textarea><div class="scratch-saved">Saved automatically on this device</div></div>' +
       '<div class="solution-wrap">' + (isRevealed ? '<section class="solution-details"><h3>Solution & answer</h3><ol>' + (question.solution || []).map(function (step) { return '<li dir="auto">' + formatContent(step) + "</li>"; }).join("") + "</ol></section>" : '<button class="button button-primary" data-action="show-solution" data-question="' + escapeHtml(question.id) + '">Show Solution / إظهار الحل</button>') + '</div><div class="question-actions"><button class="button button-small" data-action="mark-solved" data-question="' + escapeHtml(question.id) + '">' + (progress.solvedQuestions.includes(question.id) ? "✓ Marked solved" : "Mark as solved") + "</button>" + (state.practiceTab === "sections" ? '<button class="button button-small" data-action="mark-section" data-question="' + escapeHtml(question.id) + '">' + (progress.completedSections.includes(question.id) ? "✓ Section reviewed" : "Mark section complete") + "</button>" : "") + '<button class="button button-small" data-action="ask-question" data-question="' + escapeHtml(question.id) + '">Ask AI about this problem ↗</button>' +
       (getQuestions(state.practiceTab).length > 1 ? '<button class="button button-small button-quiet" data-action="next-question">Next problem →</button>' : "") + "</div></article>";
@@ -513,6 +531,31 @@
     question.revealed = true;
     renderPractice();
   }
+  async function askForHint(questionId) {
+    const tab = state.practiceTab;
+    const question = getQuestions(tab).find(function (entry) { return entry.id === questionId; });
+    if (!question) return;
+    const hintKey = tab + ":" + questionId;
+    if (!localStorage.getItem(KEYS.apiKey)) {
+      state.hints[hintKey] = { status: "missing-key", language: language };
+      renderPractice();
+      return;
+    }
+    state.hints[hintKey] = { status: "loading", language: language };
+    renderPractice();
+    const localized = localizeEntry(question, "questions", question.id);
+    const instruction = language === "ar"
+      ? "قدّم تلميحاً تدريجياً قصيراً من جملة أو جملتين فقط لهذه المسألة. اذكر القانون أو طريقة التحليل التي ينبغي البدء بها، من دون حساب الناتج أو كشف الإجابة النهائية أو خطوات الحل. استخدم قوانين المقرر فقط وأجب بالعربية مع المصطلحات الفنية الإنجليزية عند الحاجة.\n"
+      : "Give a short progressive hint in only 1–2 sentences. Suggest which law or analysis method to start with, but do not calculate the result or reveal the final answer or full solution. Use course laws only.\n";
+    const prompt = instruction + "Problem: " + localized.prompt + "\nRequired: " + (localized.required || []).join("; ");
+    try {
+      const text = await gemini(prompt, [], { temperature: 0.25, maxOutputTokens: 120 });
+      state.hints[hintKey] = { status: "ready", text: text, language: language };
+    } catch (error) {
+      state.hints[hintKey] = { status: "error", message: error.message, language: language };
+    }
+    if (state.page === "practice" && state.practiceTab === tab) renderPractice();
+  }
   function markQuestionSolved(questionId) {
     if (!progress.solvedQuestions.includes(questionId)) progress.solvedQuestions.push(questionId);
     saveJson(KEYS.progress, progress);
@@ -537,7 +580,7 @@
     const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ contents: contents, systemInstruction: { parts: [{ text: data.aiCourseContext + (language === "ar" ? " Respond in clear Arabic with English technical terms as appropriate." : " Respond in clear English.") + " Be accurate, concise, and do not invent facts missing from the source." }] }, generationConfig: { temperature: 0.55 } })
+      body: JSON.stringify({ contents: contents, systemInstruction: { parts: [{ text: data.aiCourseContext + (language === "ar" ? " Respond in clear Arabic with English technical terms as appropriate." : " Respond in clear English.") + " Be accurate, concise, and do not invent facts missing from the source." }] }, generationConfig: generationConfig || { temperature: 0.55 } })
     });
     let result;
     try { result = await response.json(); } catch (error) { throw new Error("Gemini returned an unreadable response. Check your connection and try again."); }
@@ -690,6 +733,7 @@
       if (action === "settings") openSettings();
       if (action === "language") {
         language = language === "en" ? "ar" : "en";
+        state.hints = {};
         localStorage.setItem(KEYS.language, language);
         document.getElementById("todayLabel").textContent = new Intl.DateTimeFormat(language === "ar" ? "ar" : "en", { weekday: "short", month: "short", day: "numeric" }).format(new Date()).toUpperCase();
         if (state.page === "dashboard") renderDashboard();
@@ -703,6 +747,8 @@
         localStorage.setItem(KEYS.themeMode, themeMode);
         applyTheme();
       }
+      if (action === "print-formulas") window.print();
+      if (action === "ask-hint") askForHint(target.dataset.question);
       if (action === "toggle-complete") markComplete(target.dataset.lesson);
       if (action === "mark-section") markSectionComplete(target.dataset.question);
       if (action === "mark-solved") markQuestionSolved(target.dataset.question);
