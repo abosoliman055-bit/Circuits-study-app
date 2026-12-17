@@ -17,12 +17,22 @@
   const KEYS = {
     progress: "circuits-study-progress-v1",
     scratch: "circuits-study-scratch-v1",
-    theme: "circuits-study-theme-v1",
+    theme: "circuits-study-palette-v1",
+    themeMode: "circuits-study-theme-mode-v1",
+    legacyTheme: "circuits-study-theme-v1",
     language: "circuits-study-language-v1",
     apiKey: "circuits-study-gemini-key-v1",
     mock: "circuits-study-mock-v1"
   };
   const UI_AR = {
+    "Lime Dark": "ليموني داكن",
+    "Ocean Blue": "أزرق المحيط",
+    "Midnight Purple": "بنفسجي منتصف الليل",
+    "Warm Amber": "كهرماني دافئ",
+    "Clean Light": "فاتح نقي",
+    "Choose a color theme": "اختر سمة الألوان",
+    "Switch to light mode": "التبديل إلى الوضع الفاتح",
+    "Switch to dark mode": "التبديل إلى الوضع الداكن",
     "WORKSPACE": "مساحة الدراسة",
     "YOUR PROGRESS": "إنجازك",
     "Notes reviewed": "ملاحظات تمت مراجعتها",
@@ -190,6 +200,35 @@
     return dictionary[value] || value;
   }
   let language = localStorage.getItem(KEYS.language) === "ar" ? "ar" : "en";
+  const THEME_OPTIONS = ["lime-dark", "ocean-blue", "midnight-purple", "warm-amber", "clean-light"];
+  const savedTheme = localStorage.getItem(KEYS.theme);
+  let selectedTheme = THEME_OPTIONS.includes(savedTheme) ? savedTheme : "lime-dark";
+  const legacyMode = localStorage.getItem(KEYS.legacyTheme);
+  let themeMode = localStorage.getItem(KEYS.themeMode) || (legacyMode === "light" ? "light" : "dark");
+  if (themeMode !== "light" && themeMode !== "dark") themeMode = "dark";
+  function applyTheme() {
+    document.documentElement.dataset.theme = selectedTheme;
+    document.documentElement.dataset.mode = themeMode;
+    const themeColors = {
+      "lime-dark": themeMode === "dark" ? "#101311" : "#f3f5ef",
+      "ocean-blue": themeMode === "dark" ? "#081521" : "#f3f5ef",
+      "midnight-purple": themeMode === "dark" ? "#151320" : "#f3f5ef",
+      "warm-amber": themeMode === "dark" ? "#1a1712" : "#f3f5ef",
+      "clean-light": themeMode === "light" ? "#f3f5ef" : "#111827"
+    };
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = themeColors[selectedTheme];
+    const picker = document.getElementById("themePicker");
+    if (picker) picker.value = selectedTheme;
+    const icon = document.getElementById("themeIcon");
+    if (icon) icon.textContent = themeMode === "dark" ? "☼" : "☾";
+    const toggle = document.querySelector(".theme-toggle");
+    if (toggle) {
+      const label = themeMode === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      toggle.setAttribute("aria-label", uiText(label));
+      toggle.setAttribute("title", uiText(label));
+    }
+  }
   function localizeEntry(entry, collection, key) {
     if (language !== "ar") return entry;
     const translated = data.translations && data.translations.ar && data.translations.ar[collection]
@@ -208,6 +247,14 @@
       toggle.textContent = arabic ? "AR / EN" : "EN / AR";
       toggle.setAttribute("aria-label", arabic ? "التبديل إلى الإنجليزية" : "Switch language to Arabic");
       toggle.setAttribute("title", arabic ? "التبديل إلى الإنجليزية" : "Switch language to Arabic");
+    }
+    const picker = document.getElementById("themePicker");
+    if (picker) {
+      picker.setAttribute("aria-label", arabic ? "اختر سمة الألوان" : "Choose a color theme");
+      Array.from(picker.options).forEach(function (option) {
+        option.textContent = uiText(option.dataset.label || option.value);
+      });
+      applyTheme();
     }
     const dictionary = arabic ? UI_AR : UI_EN;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -613,9 +660,7 @@
     } catch (error) { toast(error.message, true); button.disabled = false; button.textContent = uiText("✦ Generate Mock Exam (AI)"); }
   }
   function init() {
-    const savedTheme = localStorage.getItem(KEYS.theme) || "dark";
-    document.documentElement.dataset.theme = savedTheme;
-    document.getElementById("themeIcon").textContent = savedTheme === "dark" ? "☼" : "☾";
+    applyTheme();
     document.getElementById("todayLabel").textContent = new Intl.DateTimeFormat(language === "ar" ? "ar" : "en", { weekday: "short", month: "short", day: "numeric" }).format(new Date()).toUpperCase();
     const savedMock = loadJson(KEYS.mock, null);
     if (savedMock && !savedMock.submitted && Array.isArray(savedMock.questions) && savedMock.questions.length === 5 && savedMock.endsAt > Date.now()) {
@@ -654,10 +699,9 @@
         applyLanguage();
       }
       if (action === "theme") {
-        const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        document.documentElement.dataset.theme = theme;
-        localStorage.setItem(KEYS.theme, theme);
-        document.getElementById("themeIcon").textContent = theme === "dark" ? "☼" : "☾";
+        themeMode = themeMode === "dark" ? "light" : "dark";
+        localStorage.setItem(KEYS.themeMode, themeMode);
+        applyTheme();
       }
       if (action === "toggle-complete") markComplete(target.dataset.lesson);
       if (action === "mark-section") markSectionComplete(target.dataset.question);
@@ -686,6 +730,16 @@
           openChat(localized.title + "\n" + localized.sections.map(function (section) { return section.heading + ": " + section.body + (section.formula ? " Formula: " + section.formula : ""); }).join("\n"), localized.title + " · " + localized.lecture);
         }
       }
+    });
+
+    document.getElementById("themePicker").addEventListener("change", function (event) {
+      const theme = event.target.value;
+      if (!THEME_OPTIONS.includes(theme)) return;
+      selectedTheme = theme;
+      themeMode = theme === "clean-light" ? "light" : "dark";
+      localStorage.setItem(KEYS.theme, selectedTheme);
+      localStorage.setItem(KEYS.themeMode, themeMode);
+      applyTheme();
     });
 
     document.addEventListener("input", function (event) {
