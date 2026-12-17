@@ -346,9 +346,24 @@
     root.innerHTML = pageHeading("COURSE NOTES · STARTER COLLECTION", "Learn & understand", "Explore the core circuit methods with structured explanations and worked examples.") +
       '<div class="learn-layout"><nav class="topic-list" aria-label="Lessons">' + data.lectures.map(function (source, index) { const entry = localizeEntry(source, "lessons", source.id); return '<button class="topic-choice ' + (index === state.learnIndex ? "active" : "") + '" data-learn-index="' + index + '"><strong>' + formatContent(entry.title) + '</strong><small>' + formatContent(entry.lecture) + '</small></button>'; }).join("") + '</nav><article class="learn-article"><div class="article-meta"><span>' + formatContent(lesson.lecture) + '</span><span>COURSE NOTE</span></div><h2>' + formatContent(lesson.title) + '</h2><p class="learn-summary">' + formatContent(lesson.summary) + '</p>' + (lesson.image ? '<img class="article-image" dir="ltr" src="' + escapeHtml(lesson.image) + '" alt="Course circuit diagram for ' + escapeHtml(lesson.title) + '" loading="lazy">' : "") +
       lesson.sections.map(function (section) { return '<section class="lesson-block"><h3>' + formatContent(section.heading) + '</h3><p dir="auto">' + formatContent(section.body) + '</p>' + (section.formula ? '<div class="formula-box" dir="ltr">$$' + section.formula + "$$</div>" : "") + "</section>"; }).join("") +
-      '<section class="example-card"><div class="eyebrow">SEPARATE FROM PRACTICE</div><h3>' + formatContent(lesson.example.title) + '</h3><p dir="auto">' + formatContent(lesson.example.body) + '</p><ol>' + lesson.example.steps.map(function (step) { return '<li dir="auto">' + formatContent(step) + "</li>"; }).join("") + '</ol></section><div class="article-actions"><button class="button button-primary" data-action="toggle-complete" data-lesson="' + escapeHtml(lesson.id) + '">' + (done ? "✓ Completed" : "Mark lesson complete") + '</button><button class="button" data-action="simple-explain" data-lesson="' + escapeHtml(lesson.id) + '">Explain more simply (AI) ↗</button><button class="button button-quiet" data-action="ask-lesson" data-lesson="' + escapeHtml(lesson.id) + '">Ask AI about this lesson</button></div><div class="question-meta" style="margin-top:12px">SOURCE: ' + escapeHtml(lesson.source) + "</div></article></div>";
+      '<section class="example-card"><div class="eyebrow">SEPARATE FROM PRACTICE</div><h3>' + formatContent(lesson.example.title) + '</h3><p dir="auto">' + formatContent(lesson.example.body) + '</p><ol>' + lesson.example.steps.map(function (step) { return '<li dir="auto">' + formatContent(step) + "</li>"; }).join("") + '</ol></section><div class="article-actions"><button class="button button-primary" data-action="toggle-complete" data-lesson="' + escapeHtml(lesson.id) + '">' + (done ? "✓ Completed" : "Mark lesson complete") + '</button><button class="button" data-action="simple-explain" data-lesson="' + escapeHtml(lesson.id) + '">Explain more simply (AI) ↗</button><button class="button button-quiet" data-action="ask-lesson" data-lesson="' + escapeHtml(lesson.id) + '">Ask AI about this lesson</button></div><div class="question-meta" style="margin-top:12px">SOURCE: ' + escapeHtml(lesson.source) + "</div></article></div>" + renderFormulaReference();
     applyLanguage();
     mathTypeset(root);
+  }
+  function renderFormulaReference() {
+    const arabic = language === "ar";
+    const total = data.formulaGroups.reduce(function (count, group) { return count + group.formulas.length; }, 0);
+    const groups = data.formulaGroups.map(function (group) {
+      const cards = group.formulas.map(function (formula) {
+        return '<article class="formula-card" data-formula-card><header class="formula-card-header"><span class="formula-card-mark">ƒx</span><h3>' + escapeHtml(formula.title[language]) + '</h3></header>' +
+          '<div class="formula-part-label">' + (arabic ? "المعادلة" : "The Equation") + '</div><div class="formula-equation" dir="ltr">\\[' + formula.equation + '\\]</div>' +
+          '<div class="formula-part-label">' + (arabic ? "معاني الرموز" : "What each symbol means") + '</div><dl class="formula-symbols">' + formula.symbols.map(function (item) {
+            return '<div><dt dir="ltr">' + escapeHtml(item.symbol) + '</dt><dd>' + escapeHtml(item.meaning[language]) + '</dd></div>';
+          }).join("") + '</dl><div class="formula-tip"><strong>' + (arabic ? "متى تستخدمها؟" : "When to use it / quick tip") + '</strong><p>' + escapeHtml(formula.tip[language]) + '</p></div></article>';
+      }).join("");
+      return '<section class="formula-group" data-formula-group><h3 class="formula-group-title">' + escapeHtml(group.title[language]) + '</h3><div class="formula-grid">' + cards + '</div></section>';
+    }).join("");
+    return '<section class="formula-library" aria-labelledby="formulaLibraryTitle"><div class="formula-library-heading"><div><div class="eyebrow">' + (arabic ? "مرجع سريع" : "QUICK REFERENCE") + '</div><h2 id="formulaLibraryTitle">' + (arabic ? "القوانين والمعادلات" : "Formulas & Laws") + '</h2><p>' + (arabic ? "معادلات مرتبة حسب الموضوع، مع تعريف الرموز ونصيحة سريعة." : "Equations grouped by topic, with symbol definitions and a quick usage tip.") + '</p></div><span class="formula-total" data-formula-count>' + (arabic ? total + " معادلة" : total + (total === 1 ? " formula" : " formulas")) + '</span></div><label class="formula-search-wrap"><span aria-hidden="true">⌕</span><input id="formulaSearch" type="search" autocomplete="off" placeholder="' + (arabic ? "ابحث عن قانون أو موضوع مثل Thevenin أو Power أو Delta..." : "Search a law or topic, e.g. Thevenin, Power, or Delta...") + '" aria-label="' + (arabic ? "ابحث في القوانين والمعادلات" : "Search formulas and laws") + '"></label><div class="formula-groups">' + groups + '</div><p class="formula-empty" hidden>' + (arabic ? "لا توجد معادلات مطابقة. جرّب كلمة أخرى." : "No matching formulas. Try another search.") + '</p></section>';
   }
   function renderFlashcards() {
     const sourceCard = data.flashcards[state.flashIndex];
@@ -677,6 +692,25 @@
       if (event.target.matches("[data-scratch-key]")) {
         scratch[event.target.dataset.scratchKey] = event.target.value;
         saveJson(KEYS.scratch, scratch);
+      }
+      if (event.target.matches("#formulaSearch")) {
+        const query = event.target.value.trim().toLocaleLowerCase();
+        let visibleCount = 0;
+        document.querySelectorAll("[data-formula-group]").forEach(function (group) {
+          const groupTitle = group.querySelector(".formula-group-title").textContent.toLocaleLowerCase();
+          let groupMatches = 0;
+          group.querySelectorAll("[data-formula-card]").forEach(function (card) {
+            const matches = !query || groupTitle.includes(query) || card.textContent.toLocaleLowerCase().includes(query);
+            card.hidden = !matches;
+            if (matches) groupMatches++;
+          });
+          group.hidden = groupMatches === 0;
+          visibleCount += groupMatches;
+        });
+        const count = document.querySelector("[data-formula-count]");
+        const empty = document.querySelector(".formula-empty");
+        if (count) count.textContent = language === "ar" ? visibleCount + " معادلة" : visibleCount + (visibleCount === 1 ? " formula" : " formulas");
+        if (empty) empty.hidden = visibleCount > 0;
       }
     });
     document.addEventListener("keydown", function (event) {

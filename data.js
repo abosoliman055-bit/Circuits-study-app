@@ -716,6 +716,239 @@ window.CircuitsData = {
     { front: "Electrolytic capacitor", back: "Polarized component: identify its marked positive/negative terminal and obey the circuit polarity." },
     { front: "LED series resistor", back: "The components reference calls for a series resistor with an LED; verify the supply and component ratings." }
   ],
+  formulaGroups: [
+    {
+      id: "ohms-power",
+      title: { en: "Ohm's Law & Power", ar: "قانون أوم والقدرة" },
+      formulas: [
+        {
+          title: { en: "Ohm's Law", ar: "قانون أوم" },
+          equation: "V = IR",
+          symbols: [
+            { symbol: "V", meaning: { en: "Voltage [V]", ar: "الجهد [V]" } },
+            { symbol: "I", meaning: { en: "Current [A]", ar: "التيار [A]" } },
+            { symbol: "R", meaning: { en: "Resistance [Ω]", ar: "المقاومة [Ω]" } }
+          ],
+          tip: { en: "Use for a resistor when two of voltage, current, and resistance are known.", ar: "استخدمها للمقاومة عند معرفة قيمتين من الجهد والتيار والمقاومة." }
+        },
+        {
+          title: { en: "Power in a resistor", ar: "قدرة المقاومة" },
+          equation: "P = VI = I^2R = \\frac{V^2}{R}",
+          symbols: [
+            { symbol: "P", meaning: { en: "Power [W]", ar: "القدرة [W]" } },
+            { symbol: "V", meaning: { en: "Voltage across the resistor [V]", ar: "الجهد على المقاومة [V]" } },
+            { symbol: "I", meaning: { en: "Current through the resistor [A]", ar: "التيار في المقاومة [A]" } },
+            { symbol: "R", meaning: { en: "Resistance [Ω]", ar: "المقاومة [Ω]" } }
+          ],
+          tip: { en: "Pick the form that uses the values you already know.", ar: "اختر الصيغة التي تستخدم القيم المتاحة لديك." }
+        },
+        {
+          title: { en: "Passive sign convention", ar: "اصطلاح الإشارة السالبة" },
+          equation: "p = vi",
+          symbols: [
+            { symbol: "p", meaning: { en: "Signed power [W]", ar: "القدرة بإشارتها [W]" } },
+            { symbol: "v", meaning: { en: "Element voltage [V]", ar: "جهد العنصر [V]" } },
+            { symbol: "i", meaning: { en: "Element current [A]", ar: "تيار العنصر [A]" } }
+          ],
+          tip: { en: "Current entering the positive-voltage terminal means the element absorbs power.", ar: "دخول التيار من الطرف الموجب يعني أن العنصر يمتص القدرة." }
+        }
+      ]
+    },
+    {
+      id: "kirchhoff",
+      title: { en: "KCL & KVL", ar: "قانونا KCL وKVL" },
+      formulas: [
+        {
+          title: { en: "Kirchhoff's Current Law (KCL)", ar: "قانون كيرشوف للتيار (KCL)" },
+          equation: "\\sum_k i_k = 0 \\qquad \\text{or} \\qquad \\sum I_{in} = \\sum I_{out}",
+          symbols: [
+            { symbol: "iₖ", meaning: { en: "Signed current in branch k [A]", ar: "التيار بإشارته في الفرع k [A]" } },
+            { symbol: "Iin, Iout", meaning: { en: "Currents entering and leaving a node [A]", ar: "التيارات الداخلة إلى العقدة والخارجة منها [A]" } }
+          ],
+          tip: { en: "Write one current-balance equation at each independent node.", ar: "اكتب معادلة اتزان تيار عند كل عقدة مستقلة." }
+        },
+        {
+          title: { en: "Kirchhoff's Voltage Law (KVL)", ar: "قانون كيرشوف للجهد (KVL)" },
+          equation: "\\sum_k v_k = 0",
+          symbols: [
+            { symbol: "vₖ", meaning: { en: "Signed voltage across element k [V]", ar: "الجهد بإشارته على العنصر k [V]" } }
+          ],
+          tip: { en: "Traverse a closed loop and keep your rise/drop signs consistent.", ar: "سر حول حلقة مغلقة وحافظ على اتساق إشارات الارتفاع والهبوط." }
+        }
+      ]
+    },
+    {
+      id: "nodal-mesh",
+      title: { en: "Nodal & Mesh Analysis", ar: "تحليل العقد والحلقات" },
+      formulas: [
+        {
+          title: { en: "Resistor current between nodes", ar: "تيار المقاومة بين عقدتين" },
+          equation: "I_{ab} = \\frac{V_a - V_b}{R}",
+          symbols: [
+            { symbol: "Iab", meaning: { en: "Current from node a to b [A]", ar: "التيار من العقدة a إلى b [A]" } },
+            { symbol: "Va, Vb", meaning: { en: "Node voltages relative to reference [V]", ar: "جهدا العقدتين بالنسبة للمرجع [V]" } },
+            { symbol: "R", meaning: { en: "Resistance between the nodes [Ω]", ar: "المقاومة بين العقدتين [Ω]" } }
+          ],
+          tip: { en: "Use this branch-current form in nodal KCL equations.", ar: "استخدم صيغة تيار الفرع هذه في معادلات KCL العقدية." }
+        },
+        {
+          title: { en: "Nodal equation", ar: "معادلة تحليل العقد" },
+          equation: "\\sum_k \\frac{V_n - V_k}{R_{nk}} = I_{injected}",
+          symbols: [
+            { symbol: "Vn, Vk", meaning: { en: "Voltages at the node and its neighbors [V]", ar: "جهد العقدة وجهود العقد المجاورة [V]" } },
+            { symbol: "Rnk", meaning: { en: "Resistance between nodes n and k [Ω]", ar: "المقاومة بين العقدتين n وk [Ω]" } },
+            { symbol: "Iinjected", meaning: { en: "Net current injected into node n [A]", ar: "صافي التيار المحقون في العقدة n [A]" } }
+          ],
+          tip: { en: "Choose a reference node first; then write KCL for each unknown node.", ar: "اختر العقدة المرجعية أولاً، ثم اكتب KCL لكل عقدة مجهولة." }
+        },
+        {
+          title: { en: "Shared resistor in mesh analysis", ar: "مقاومة مشتركة في تحليل الحلقات" },
+          equation: "V_R = R(I_1 - I_2)",
+          symbols: [
+            { symbol: "VR", meaning: { en: "Voltage drop in mesh 1 [V]", ar: "هبوط الجهد في الحلقة 1 [V]" } },
+            { symbol: "R", meaning: { en: "Shared resistance [Ω]", ar: "المقاومة المشتركة [Ω]" } },
+            { symbol: "I₁, I₂", meaning: { en: "Adjacent mesh currents [A]", ar: "تيارا الحلقتين المتجاورتين [A]" } }
+          ],
+          tip: { en: "Subtract the neighboring mesh current when both mesh directions match.", ar: "اطرح تيار الحلقة المجاورة عند توافق اتجاهي تياري الحلقتين." }
+        }
+      ]
+    },
+    {
+      id: "thevenin-power",
+      title: { en: "Thevenin & Maximum Power", ar: "ثيفينن ونقل القدرة العظمى" },
+      formulas: [
+        {
+          title: { en: "Thevenin voltage", ar: "جهد ثيفينن" },
+          equation: "V_{Th} = V_{OC}",
+          symbols: [
+            { symbol: "VTh", meaning: { en: "Open-circuit voltage at the output terminals [V]", ar: "جهد الدائرة المفتوحة عند طرفي الخرج [V]" } },
+            { symbol: "VOC", meaning: { en: "Voltage with the load removed [V]", ar: "الجهد بعد إزالة الحمل [V]" } }
+          ],
+          tip: { en: "Remove the load and calculate the voltage across its open terminals.", ar: "أزل الحمل واحسب الجهد بين طرفيه المفتوحين." }
+        },
+        {
+          title: { en: "Thevenin resistance", ar: "مقاومة ثيفينن" },
+          equation: "R_{Th} = \\frac{V_{OC}}{I_{SC}}",
+          symbols: [
+            { symbol: "RTh", meaning: { en: "Equivalent resistance seen at the terminals [Ω]", ar: "المقاومة المكافئة المنظورة من الطرفين [Ω]" } },
+            { symbol: "VOC", meaning: { en: "Open-circuit terminal voltage [V]", ar: "جهد الطرفين في حالة الدائرة المفتوحة [V]" } },
+            { symbol: "ISC", meaning: { en: "Short-circuit terminal current [A]", ar: "تيار الطرفين في حالة القصر [A]" } }
+          ],
+          tip: { en: "This ratio works for a linear network; keep dependent sources active.", ar: "تصلح هذه النسبة للشبكات الخطية؛ أبقِ المصادر المعتمدة فعّالة." }
+        },
+        {
+          title: { en: "Maximum power transfer", ar: "نقل القدرة العظمى" },
+          equation: "R_L = R_{Th} \\qquad P_{max} = \\frac{V_{Th}^2}{4R_{Th}}",
+          symbols: [
+            { symbol: "RL", meaning: { en: "Load resistance [Ω]", ar: "مقاومة الحمل [Ω]" } },
+            { symbol: "RTh", meaning: { en: "Thevenin resistance [Ω]", ar: "مقاومة ثيفينن [Ω]" } },
+            { symbol: "Pmax", meaning: { en: "Maximum load power [W]", ar: "أقصى قدرة للحمل [W]" } },
+            { symbol: "VTh", meaning: { en: "Thevenin voltage [V]", ar: "جهد ثيفينن [V]" } }
+          ],
+          tip: { en: "For a resistive Thevenin source, maximum power occurs when load and source resistances match.", ar: "في مصدر ثيفينن المقاومي، تتحقق القدرة العظمى عندما تساوي مقاومة الحمل مقاومة المصدر." }
+        }
+      ]
+    },
+    {
+      id: "star-delta",
+      title: { en: "Star–Delta Transformation", ar: "تحويل Star–Delta" },
+      formulas: [
+        {
+          title: { en: "Delta to Star (leg A)", ar: "من Delta إلى Star (الفرع A)" },
+          equation: "R_A = \\frac{R_{AB}R_{CA}}{R_{AB}+R_{BC}+R_{CA}}",
+          symbols: [
+            { symbol: "RA", meaning: { en: "Star resistance at node A [Ω]", ar: "مقاومة Star عند العقدة A [Ω]" } },
+            { symbol: "RAB, RBC, RCA", meaning: { en: "The three Delta-side resistances [Ω]", ar: "مقاومات أضلاع Delta الثلاثة [Ω]" } }
+          ],
+          tip: { en: "Multiply the two Delta resistors touching A, then divide by their total.", ar: "اضرب مقاومتي Delta المتصلتين بـA ثم اقسم على مجموع المقاومات الثلاث." }
+        },
+        {
+          title: { en: "Star to Delta (side AB)", ar: "من Star إلى Delta (الضلع AB)" },
+          equation: "R_{AB} = R_A + R_B + \\frac{R_AR_B}{R_C}",
+          symbols: [
+            { symbol: "RAB", meaning: { en: "Delta resistance between A and B [Ω]", ar: "مقاومة Delta بين A وB [Ω]" } },
+            { symbol: "RA, RB, RC", meaning: { en: "Star resistances at nodes A, B, and C [Ω]", ar: "مقاومات Star عند العقد A وB وC [Ω]" } }
+          ],
+          tip: { en: "For side AB, divide the product of the two adjacent Star legs by the opposite leg.", ar: "للضلع AB، اقسم حاصل ضرب فرعي Star المجاورين على الفرع المقابل." }
+        }
+      ]
+    },
+    {
+      id: "ac-impedance",
+      title: { en: "AC Impedances & Phasors", ar: "ممانعات AC والفيزورات" },
+      formulas: [
+        {
+          title: { en: "Angular frequency", ar: "التردد الزاوي" },
+          equation: "\\omega = 2\\pi f",
+          symbols: [
+            { symbol: "ω", meaning: { en: "Angular frequency [rad/s]", ar: "التردد الزاوي [rad/s]" } },
+            { symbol: "f", meaning: { en: "Frequency [Hz]", ar: "التردد [Hz]" } }
+          ],
+          tip: { en: "Convert frequency in hertz to angular frequency before finding reactance.", ar: "حوّل التردد من Hz إلى تردد زاوي قبل حساب المفاعلة." }
+        },
+        {
+          title: { en: "Impedance of R, L, and C", ar: "ممانعة R وL وC" },
+          equation: "Z_R = R \\qquad Z_L = j\\omega L \\qquad Z_C = \\frac{1}{j\\omega C}",
+          symbols: [
+            { symbol: "ZR, ZL, ZC", meaning: { en: "Complex impedance [Ω]", ar: "الممانعة المركبة [Ω]" } },
+            { symbol: "j", meaning: { en: "Imaginary unit, j² = −1", ar: "الوحدة التخيلية، j² = −1" } },
+            { symbol: "ω", meaning: { en: "Angular frequency [rad/s]", ar: "التردد الزاوي [rad/s]" } },
+            { symbol: "L, C", meaning: { en: "Inductance [H] and capacitance [F]", ar: "المحاثة [H] والسعة [F]" } }
+          ],
+          tip: { en: "Use impedances with phasors to solve sinusoidal steady-state circuits.", ar: "استخدم الممانعات مع الفيزورات لتحليل دوائر الحالة الجيبية المستقرة." }
+        },
+        {
+          title: { en: "Phasor Ohm's Law", ar: "قانون أوم للفيزورات" },
+          equation: "\\mathbf{V} = Z\\mathbf{I}",
+          symbols: [
+            { symbol: "V", meaning: { en: "Voltage phasor [V]", ar: "فيزور الجهد [V]" } },
+            { symbol: "I", meaning: { en: "Current phasor [A]", ar: "فيزور التيار [A]" } },
+            { symbol: "Z", meaning: { en: "Impedance [Ω]", ar: "الممانعة [Ω]" } }
+          ],
+          tip: { en: "Treat phasors as complex values and preserve their phase angles.", ar: "تعامل مع الفيزورات كقيم مركبة وحافظ على زوايا الطور." }
+        },
+        {
+          title: { en: "Sinusoid and RMS phasor", ar: "الإشارة الجيبية وفيزور RMS" },
+          equation: "v(t)=V_m\\cos(\\omega t+\\phi) \\qquad \\mathbf{V}=V_{rms}\\angle\\phi",
+          symbols: [
+            { symbol: "Vm", meaning: { en: "Peak voltage [V]", ar: "جهد القمة [V]" } },
+            { symbol: "ω", meaning: { en: "Angular frequency [rad/s]", ar: "التردد الزاوي [rad/s]" } },
+            { symbol: "φ", meaning: { en: "Phase angle [°]", ar: "زاوية الطور [°]" } },
+            { symbol: "Vrms", meaning: { en: "Root-mean-square voltage [V]", ar: "جهد الجذر التربيعي لمتوسط المربع [V]" } }
+          ],
+          tip: { en: "Use RMS phasors for AC circuit calculations; keep peak and RMS values distinct.", ar: "استخدم فيزورات RMS لحسابات دوائر AC، ولا تخلط بين قيم القمة وRMS." }
+        }
+      ]
+    },
+    {
+      id: "ac-power",
+      title: { en: "AC Power Triangle", ar: "مثلث القدرة في AC" },
+      formulas: [
+        {
+          title: { en: "Complex power", ar: "القدرة المركبة" },
+          equation: "S = P + jQ = V I^*",
+          symbols: [
+            { symbol: "S", meaning: { en: "Complex power [VA]", ar: "القدرة المركبة [VA]" } },
+            { symbol: "P", meaning: { en: "Real power [W]", ar: "القدرة الفعالة [W]" } },
+            { symbol: "Q", meaning: { en: "Reactive power [var]", ar: "القدرة غير الفعالة [var]" } },
+            { symbol: "I*", meaning: { en: "Complex conjugate of RMS current", ar: "المرافق المركب لتيار RMS" } }
+          ],
+          tip: { en: "Use RMS phasors; the conjugate makes the complex-power sign convention consistent.", ar: "استخدم فيزورات RMS؛ يضمن المرافق المركب اتساق اصطلاح إشارة القدرة." }
+        },
+        {
+          title: { en: "Power factor and triangle", ar: "عامل القدرة ومثلث القدرة" },
+          equation: "|S| = \\sqrt{P^2+Q^2} \\qquad pf = \\frac{P}{|S|} = \\cos\\phi",
+          symbols: [
+            { symbol: "|S|", meaning: { en: "Apparent power [VA]", ar: "القدرة الظاهرية [VA]" } },
+            { symbol: "P", meaning: { en: "Real power [W]", ar: "القدرة الفعالة [W]" } },
+            { symbol: "Q", meaning: { en: "Reactive power [var]", ar: "القدرة غير الفعالة [var]" } },
+            { symbol: "φ", meaning: { en: "Phase angle between voltage and current [°]", ar: "زاوية الطور بين الجهد والتيار [°]" } }
+          ],
+          tip: { en: "Use the triangle to relate real, reactive, and apparent power; check whether the load is leading or lagging.", ar: "استخدم المثلث لربط القدرة الفعالة وغير الفعالة والظاهرية، وحدد إن كان الحمل متقدماً أو متأخراً." }
+        }
+      ]
+    }
+  ],
   translations: {
     ar: {
       lessons: {
