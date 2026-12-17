@@ -1,0 +1,6 @@
+Course_files/
+extracted_notes/
+.venv/
+__pycache__/
+extract_course_materials.py
+manifest.json

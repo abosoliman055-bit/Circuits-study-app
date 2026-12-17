@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="A focused study workspace for Electric Circuits: lectures, flashcards, practice, and an AI tutor.">
+  <title>Circuits Study — Electric Circuits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, startup: { typeset: false } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard" aria-label="Circuits Study home">
+        <span class="brand-mark">C<span>.</span></span>
+        <span class="brand-copy"><strong>circuits<span class="brand-dot">.</span></strong><small>STUDY WORKSPACE</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span><span class="nav-key">01</span></button>
+        <button class="nav-link" data-page="learn"><span class="nav-icon">▤</span><span>Learn</span><span class="nav-key">02</span></button>
+        <button class="nav-link" data-page="flashcards"><span class="nav-icon">▧</span><span>Flashcards</span><span class="nav-key">03</span></button>
+        <button class="nav-link" data-page="practice"><span class="nav-icon">⌁</span><span>Practice hub</span><span class="nav-key">04</span></button>
+      </nav>
+      <div class="sidebar-label sidebar-label-lower">YOUR PROGRESS</div>
+      <div class="sidebar-progress">
+        <div class="progress-label"><span>Notes reviewed</span><span id="sideProgressCount">0 / 23</span></div>
+        <div class="progress-track"><span id="sideProgressBar"></span></div>
+        <small>Keep building your course progress.</small>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-bottom">
+        <div class="connection-status"><span class="status-pulse"></span> Your progress is saved locally</div>
+        <button class="nav-link settings-link" data-action="settings"><span class="nav-icon">⚙</span><span>AI & preferences</span></button>
+        <div class="profile-card"><div class="avatar">E</div><div><strong>Engineering student</strong><small>ELE 141 · Circuits</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>WORKSPACE</span><i>/</i><strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button theme-toggle" data-action="theme" aria-label="Toggle light and dark mode" title="Toggle theme"><span id="themeIcon">☼</span></button>
+          <button class="top-settings" data-action="settings"><span class="settings-dot"></span> AI settings</button>
+        </div>
+      </header>
+      <div id="viewRoot" class="view-root" tabindex="-1"></div>
+    </main>
+  </div>
+  <div class="mobile-nav">
+    <button class="mobile-nav-link active" data-page="dashboard"><span>⌂</span>Home</button>
+    <button class="mobile-nav-link" data-page="learn"><span>▤</span>Learn</button>
+    <button class="mobile-nav-link" data-page="flashcards"><span>▧</span>Cards</button>
+    <button class="mobile-nav-link" data-page="practice"><span>⌁</span>Practice</button>
+  </div>
+
+  <dialog class="modal" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="modal-card" id="settingsForm">
+      <div class="modal-header"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h2 id="settingsTitle">AI & preferences</h2></div><button class="icon-button" value="cancel" aria-label="Close settings">×</button></div>
+      <label class="field-label" for="apiKeyInput">Google Gemini API key</label>
+      <div class="input-with-action"><input id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste your API key"><button type="button" class="text-button" id="toggleKeyVisibility">Show</button></div>
+      <p class="field-help">Saved only in this browser's localStorage. The key is sent directly to Google when you use AI features. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Get a free key ↗</a></p>
+      <div class="modal-note"><span>◈</span><span>AI responses are generated from the course context, but always verify calculations against your notes.</span></div>
+      <div class="modal-footer"><button type="button" class="text-button danger-text" id="removeApiKey">Remove key</button><button type="button" class="button button-primary" id="saveSettings">Save preferences</button></div>
+      <div id="settingsStatus" class="form-status" role="status"></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal chat-modal" id="chatDialog" aria-labelledby="chatTitle">
+    <section class="modal-card chat-card">
+      <div class="modal-header"><div><div class="eyebrow">COURSE-CONTEXT ASSISTANT</div><h2 id="chatTitle">Ask your AI tutor</h2></div><button class="icon-button" data-action="close-chat" aria-label="Close tutor">×</button></div>
+      <div class="chat-context" id="chatContext"></div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+      <form class="chat-form" id="chatForm"><textarea id="chatInput" rows="2" placeholder="Ask about a step, law, or concept..." required></textarea><button class="button button-primary" type="submit">Send ↗</button></form>
+      <div class="chat-footnote">Answers are based on your current course context and may need verification.</div>
+    </section>
+  </dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
