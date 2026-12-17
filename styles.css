@@ -379,6 +379,9 @@ textarea:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px
 .modal-header h2 { margin: 0; font-size: 19px; }
 .modal-header .eyebrow { margin-bottom: 7px; }
 .field-label { display: block; margin-bottom: 7px; font-size: 11px; font-weight: 600; }
+.settings-select { width: 100%; height: 39px; margin-bottom: 16px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 11px; }
+.settings-select:focus { outline: 0; border-color: var(--accent-deep); box-shadow: 0 0 0 2px var(--accent-soft); }
+.settings-select option { background: var(--surface); color: var(--text); }
 .input-with-action { display: flex; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
 .input-with-action input { width: 100%; height: 39px; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 11px; }
 .field-help { margin: 8px 0 16px; color: var(--muted); font-size: 10px; line-height: 1.65; }

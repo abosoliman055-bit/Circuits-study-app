@@ -23,8 +23,13 @@
     legacyTheme: "circuits-study-theme-v1",
     language: "circuits-study-language-v1",
     apiKey: "circuits-study-gemini-key-v1",
+    model: "circuits-study-gemini-model-v1",
     mock: "circuits-study-mock-v1"
   };
+  const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-4-hydrogen"];
+  const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+  const GEMINI_TIMEOUT_MS = 30000;
+  const GEMINI_UNAVAILABLE_MESSAGE = "Gemini is busy or temporarily unavailable. Please switch to another model in AI & preferences and try again.";
   const UI_AR = {
     "Lime Dark": "ليموني داكن",
     "Ocean Blue": "أزرق المحيط",
@@ -39,6 +44,8 @@
     "Open AI settings": "افتح إعدادات الذكاء الاصطناعي",
     "Getting a hint…": "جارٍ إعداد تلميح…",
     "Could not get a hint:": "تعذّر الحصول على تلميح:",
+    "Gemini model": "نموذج Gemini",
+    "Gemini is busy or temporarily unavailable. Please switch to another model in AI & preferences and try again.": "Gemini مشغول أو غير متاح مؤقتاً. يُرجى التبديل إلى نموذج آخر من إعدادات الذكاء الاصطناعي ثم المحاولة مجدداً.",
     "Switch to light mode": "التبديل إلى الوضع الفاتح",
     "Switch to dark mode": "التبديل إلى الوضع الداكن",
     "WORKSPACE": "مساحة الدراسة",
@@ -564,6 +571,8 @@
   }
   function openSettings() {
     document.getElementById("apiKeyInput").value = localStorage.getItem(KEYS.apiKey) || "";
+    const savedModel = localStorage.getItem(KEYS.model);
+    document.getElementById("geminiModel").value = GEMINI_MODELS.includes(savedModel) ? savedModel : DEFAULT_GEMINI_MODEL;
     document.getElementById("settingsStatus").textContent = "";
     document.getElementById("settingsDialog").showModal();
   }
@@ -572,18 +581,40 @@
     if (!key) { openSettings(); toast("Add your Gemini API key in AI settings to use AI features."); return null; }
     return key;
   }
-  async function gemini(prompt, history) {
+  async function gemini(prompt, history, generationConfig) {
     const key = getApiKey();
     if (!key) throw new Error("A Google Gemini API key is required. Add one in AI settings.");
     const contents = (history || []).map(function (message) { return { role: message.role, parts: [{ text: message.text }] }; });
     contents.push({ role: "user", parts: [{ text: prompt }] });
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ contents: contents, systemInstruction: { parts: [{ text: data.aiCourseContext + (language === "ar" ? " Respond in clear Arabic with English technical terms as appropriate." : " Respond in clear English.") + " Be accurate, concise, and do not invent facts missing from the source." }] }, generationConfig: generationConfig || { temperature: 0.55 } })
-    });
+    const model = localStorage.getItem(KEYS.model);
+    const selectedModel = GEMINI_MODELS.includes(model) ? model : DEFAULT_GEMINI_MODEL;
+    const controller = new AbortController();
+    let timedOut = false;
+    const timeoutId = window.setTimeout(function () {
+      timedOut = true;
+      controller.abort();
+    }, GEMINI_TIMEOUT_MS);
+    let response;
     let result;
-    try { result = await response.json(); } catch (error) { throw new Error("Gemini returned an unreadable response. Check your connection and try again."); }
+    try {
+      response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(selectedModel) + ":generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({ contents: contents, systemInstruction: { parts: [{ text: data.aiCourseContext + (language === "ar" ? " Respond in clear Arabic with English technical terms as appropriate." : " Respond in clear English.") + " Be accurate, concise, and do not invent facts missing from the source." }] }, generationConfig: generationConfig || { temperature: 0.55 } }),
+        signal: controller.signal
+      });
+      if (response.status === 429 || response.status === 503) throw new Error(uiText(GEMINI_UNAVAILABLE_MESSAGE));
+      try { result = await response.json(); }
+      catch (error) {
+        if (timedOut) throw new Error(uiText(GEMINI_UNAVAILABLE_MESSAGE));
+        throw new Error("Gemini returned an unreadable response. Check your connection and try again.");
+      }
+    } catch (error) {
+      if (timedOut) throw new Error(uiText(GEMINI_UNAVAILABLE_MESSAGE));
+      throw error;
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
     if (!response.ok) {
       const detail = result && result.error && result.error.message ? result.error.message : "Request failed (" + response.status + ").";
       throw new Error(detail);
@@ -824,8 +855,10 @@
     });
     document.getElementById("saveSettings").addEventListener("click", function () {
       const value = document.getElementById("apiKeyInput").value.trim();
+      const selectedModel = document.getElementById("geminiModel").value;
       if (value) localStorage.setItem(KEYS.apiKey, value);
       else localStorage.removeItem(KEYS.apiKey);
+      localStorage.setItem(KEYS.model, GEMINI_MODELS.includes(selectedModel) ? selectedModel : DEFAULT_GEMINI_MODEL);
       document.getElementById("settingsStatus").textContent = uiText("Preferences saved on this device.");
       toast("AI preferences saved.");
     });
