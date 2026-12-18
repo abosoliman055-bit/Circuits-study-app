@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "circuits-study-v5";
+const CACHE_VERSION = "circuits-study-v6";
 const SHELL_CACHE = CACHE_VERSION + "-shell";
 const ASSET_CACHE = CACHE_VERSION + "-assets";
 const APP_SHELL = [

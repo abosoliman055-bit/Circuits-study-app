@@ -11,10 +11,12 @@
     flashIndex: 0,
     flipped: false,
     mock: null,
+    examDuration: 60,
     chatContext: null,
     chatHistory: [],
     hints: {}
   };
+  const sourcePastExams = data.questions.pastExams.slice();
   const KEYS = {
     progress: "circuits-study-progress-v1",
     scratch: "circuits-study-scratch-v1",
@@ -134,7 +136,30 @@
     "Four separate collections from your course files. Work it out first; every solution starts hidden.": "أربعة أقسام منفصلة من ملفات المقرر. حاول أولاً؛ جميع الحلول مخفية.",
     "AI setup": "إعداد الذكاء الاصطناعي",
     "AI mock exam ·": "اختبار تجريبي بالذكاء الاصطناعي ·",
+    "Past exam": "اختبار سابق",
     "Course-modelled paper": "اختبار وفق نمط المقرر",
+    "Time limit": "المدة",
+    "Exam duration": "مدة الاختبار",
+    "minutes": "دقيقة",
+    "answered": "تمت الإجابة",
+    "Time remaining": "الوقت المتبقي",
+    "Exam questions": "أسئلة الاختبار",
+    "Question": "السؤال",
+    "Flagged for review": "معلّم للمراجعة",
+    "Flag for review": "علّم للمراجعة",
+    "Choose one answer": "اختر إجابة واحدة",
+    "Correct answer": "الإجابة الصحيحة",
+    "Your answer is incorrect": "إجابتك غير صحيحة",
+    "Incorrect answer": "إجابة غير صحيحة",
+    "No answer selected": "لم يتم اختيار إجابة",
+    "Step-by-step explanation": "شرح خطوة بخطوة",
+    "Score": "النتيجة",
+    "Previous": "السابق",
+    "Next": "التالي",
+    "Start Exam Mode": "ابدأ وضع الاختبار",
+    "Preparing past exam…": "جارٍ إعداد الاختبار السابق…",
+    "Past exam is ready. Timer started.": "الاختبار السابق جاهز. بدأ المؤقت.",
+    "Exit exam": "إنهاء الاختبار",
     "Time limit:": "المدة:",
     "minutes · Submit to reveal all solutions": "دقيقة · سلّم الاختبار لإظهار الحلول",
     "SUBMITTED": "تم التسليم",
@@ -180,8 +205,8 @@
     "AI preferences saved.": "تم حفظ إعدادات الذكاء الاصطناعي.",
     "Creating a problem…": "جارٍ إنشاء مسألة…",
     "A new try-first problem is ready. Its solution is hidden.": "المسألة الجديدة جاهزة. حلّها مخفي.",
-    "Time is up. Mock exam submitted; solutions are revealed.": "انتهى الوقت. تم تسليم الاختبار وإظهار الحلول.",
-    "Mock exam submitted. Solutions are now revealed.": "تم تسليم الاختبار وإظهار الحلول.",
+    "Time is up. Exam submitted; solutions are revealed.": "انتهى الوقت. تم تسليم الاختبار وإظهار الحلول.",
+    "Exam submitted. Solutions are now revealed.": "تم تسليم الاختبار وإظهار الحلول.",
     "Toggle light and dark mode": "التبديل بين الوضع الفاتح والداكن",
     "Toggle theme": "تبديل السمة",
     "Switch language": "تبديل اللغة",
@@ -466,18 +491,64 @@
     let markup = pageHeading("TRY FIRST · REVEAL ONLY WHEN READY", "Practice hub", "Four separate collections from your course files. Work it out first; every solution starts hidden.", headingAction);
     markup += '<div class="practice-tabs" role="tablist" aria-label="Practice collection">' + data.practiceTabs.map(function (tab) { return '<button class="practice-tab ' + (tab.id === state.practiceTab ? "active" : "") + '" role="tab" aria-selected="' + (tab.id === state.practiceTab) + '" data-practice-tab="' + tab.id + '"><strong>' + escapeHtml(tab.label) + '</strong><small>' + escapeHtml(tab.sublabel) + "</small></button>"; }).join("") + "</div>";
     if (mock) {
-      markup += '<section class="mock-panel"><div><strong>AI mock exam · ' + escapeHtml(mock.title || "Course-modelled paper") + '</strong><small>Time limit: ' + mock.duration + ' minutes · Submit to reveal all solutions</small></div><div class="mock-side"><div class="mock-timer" id="mockTimer"></div>' + (mock.submitted ? '<span class="question-badge">SUBMITTED</span>' : '<button class="button button-small button-primary" data-action="submit-mock">Submit exam</button>') + '</div></section>';
-      if (state.mock.submitted) markup += '<div class="mock-submission">Exam submitted. Solutions are now revealed for review.</div>';
+      markup += renderExamMode(mock);
+      root.innerHTML = markup;
+      applyLanguage();
+      startMockTimer();
+      mathTypeset(root);
+      return;
     }
     markup += '<div class="practice-toolbar"><span class="question-count">' + (question ? "PROBLEM " + String(state.questionIndex + 1).padStart(2, "0") + " / " + String(questions.length).padStart(2, "0") : "NO PROBLEMS") + '</span><div class="practice-tools">';
-    if (state.practiceTab === "exams") markup += '<button class="button button-small" data-action="generate-mock">✦ Generate Mock Exam (AI)</button>';
+    if (state.practiceTab === "exams") {
+      markup += '<label class="exam-duration-label">' + uiText("Time limit") + '<select class="exam-duration-select" data-exam-duration aria-label="' + uiText("Exam duration") + '"><option value="60"' + (state.examDuration === 60 ? " selected" : "") + '>60 ' + uiText("minutes") + '</option><option value="120"' + (state.examDuration === 120 ? " selected" : "") + '>120 ' + uiText("minutes") + '</option></select></label>' +
+        '<button class="button button-small button-primary" data-action="start-past-exam">▶ ' + uiText("Start Exam Mode") + '</button>' +
+        '<button class="button button-small" data-action="generate-mock">✦ Generate Mock Exam (AI)</button>';
+    }
     markup += '<button class="button button-small button-primary" data-action="generate-extra">✦ Generate Extra Question</button></div></div>';
     if (!question) markup += '<div class="panel empty-state">No questions in this collection yet. Add them in data.js or generate one with AI.</div>';
-    else markup += renderQuestion(question, mock);
+    else markup += renderQuestion(question, null);
     root.innerHTML = markup;
     applyLanguage();
-    if (mock) startMockTimer();
     mathTypeset(root);
+  }
+  function renderExamMode(exam) {
+    const questions = exam.questions;
+    const question = questions[state.questionIndex] || questions[0];
+    const answered = Object.keys(exam.answers || {}).length;
+    const flagged = exam.flags || [];
+    const sourceLabel = exam.type === "past" ? uiText("Past exam") : uiText("AI mock exam ·");
+    const score = exam.submitted
+      ? '<div class="exam-score" role="status"><strong>' + uiText("Score") + ': ' + exam.score.correct + ' / ' + questions.length + '</strong><span>' + exam.score.percent + '% · ' + exam.score.answered + ' ' + uiText("answered") + '</span></div>'
+      : "";
+    let markup = '<section class="mock-panel"><div><strong>' + escapeHtml(sourceLabel) + ' ' + escapeHtml(exam.title || uiText("Course-modelled paper")) + '</strong><small>' + uiText("Time limit") + ': ' + exam.duration + ' ' + uiText("minutes") + ' · ' + answered + ' / ' + questions.length + ' ' + uiText("answered") + '</small></div><div class="mock-side"><div class="mock-timer" id="mockTimer" role="timer" aria-label="' + uiText("Time remaining") + '"></div>' + (exam.submitted ? '<span class="question-badge">' + uiText("SUBMITTED") + '</span>' : '<button class="button button-small button-primary" data-action="submit-mock">' + uiText("Submit exam") + '</button>') + '<button class="button button-small" data-action="exit-exam">' + uiText("Exit exam") + '</button></div></section>' +
+      score + '<nav class="exam-question-nav" aria-label="' + uiText("Exam questions") + '">' +
+      questions.map(function (item, index) {
+        const selected = exam.answers && exam.answers[item.id];
+        const status = exam.submitted ? (selected === item.correctAnswer ? "correct" : selected ? "wrong" : "unanswered") : "";
+        return '<button class="exam-nav-button ' + (index === state.questionIndex ? "active " : "") + status + (flagged.includes(item.id) ? " flagged" : "") + '" data-exam-index="' + index + '" aria-current="' + (index === state.questionIndex ? "step" : "false") + '" aria-label="' + uiText("Question") + ' ' + (index + 1) + (flagged.includes(item.id) ? ", " + uiText("Flagged for review") : "") + '">' + (index + 1) + (flagged.includes(item.id) ? '<span aria-hidden="true">⚑</span>' : "") + '</button>';
+      }).join("") + '</nav>';
+    if (question) {
+      const selectedAnswer = exam.answers && exam.answers[question.id];
+      const isCorrect = exam.submitted && selectedAnswer === question.correctAnswer;
+      const steps = question.explanation || question.solution || [];
+      markup += '<article class="question-card exam-question-card' + (flagged.includes(question.id) ? " is-flagged" : "") + '"><div class="question-header"><div><div class="question-meta"><span>' + escapeHtml(question.topic || sourceLabel) + '</span><span>·</span><span>' + escapeHtml(question.source || exam.title) + '</span></div><h2>' + uiText("Question") + ' ' + (state.questionIndex + 1) + '</h2></div><button class="button button-small' + (flagged.includes(question.id) ? " button-flagged" : "") + '" data-action="toggle-flag" data-question="' + escapeHtml(question.id) + '"' + (exam.submitted ? " disabled" : "") + '>' + (flagged.includes(question.id) ? "⚑ " + uiText("Flagged for review") : "⚐ " + uiText("Flag for review")) + '</button></div>' +
+        '<div class="question-prompt" dir="auto">' + formatContent(question.prompt || question.question) + '</div>' +
+        (question.image ? '<img class="question-image" dir="ltr" src="' + escapeHtml(question.image) + '" alt="' + escapeHtml(uiText("Circuit diagram for") + " " + question.title) + '" aria-label="' + uiText("Open image preview") + '" loading="lazy" onerror="this.hidden=true" tabindex="0" role="button" aria-haspopup="dialog">' : "") +
+        '<fieldset class="exam-options"' + (exam.submitted ? " disabled" : "") + '><legend>' + uiText("Choose one answer") + '</legend>' +
+        ["A", "B", "C", "D"].map(function (letter) {
+          const correct = exam.submitted && letter === question.correctAnswer;
+          const wrong = exam.submitted && selectedAnswer === letter && !correct;
+          return '<button type="button" class="exam-option' + (selectedAnswer === letter ? " selected" : "") + (correct ? " correct" : "") + (wrong ? " wrong" : "") + '" data-answer="' + letter + '" data-question="' + escapeHtml(question.id) + '"' + (exam.submitted ? " disabled" : "") + ' aria-pressed="' + (selectedAnswer === letter) + '"><span class="exam-option-letter">' + letter + '</span><span dir="auto">' + formatContent(question.options[letter]) + '</span>' + (correct ? '<span class="exam-result-mark" aria-label="' + uiText("Correct answer") + '">✓</span>' : wrong ? '<span class="exam-result-mark" aria-label="' + uiText("Your answer is incorrect") + '">×</span>' : "") + '</button>';
+        }).join("") + '</fieldset>';
+      if (exam.submitted) {
+        markup += '<div class="exam-answer-feedback ' + (isCorrect ? "correct" : "wrong") + '">' +
+          (isCorrect ? "✓ " + uiText("Correct answer") : selectedAnswer ? "× " + uiText("Incorrect answer") : uiText("No answer selected")) +
+          ' · ' + uiText("Correct answer") + ': <strong>' + escapeHtml(question.correctAnswer) + '</strong></div>' +
+          '<section class="solution-details exam-explanation"><h3>' + uiText("Step-by-step explanation") + '</h3><ol>' + steps.map(function (step) { return '<li dir="auto">' + formatContent(step) + '</li>'; }).join("") + '</ol></section>';
+      }
+      markup += '<div class="exam-navigation-controls"><button class="button button-small" data-exam-index="' + Math.max(0, state.questionIndex - 1) + '"' + (state.questionIndex === 0 ? " disabled" : "") + '>← ' + uiText("Previous") + '</button><span>' + (state.questionIndex + 1) + ' / ' + questions.length + '</span><button class="button button-small" data-exam-index="' + Math.min(questions.length - 1, state.questionIndex + 1) + '"' + (state.questionIndex === questions.length - 1 ? " disabled" : "") + '>' + uiText("Next") + ' →</button></div></article>';
+    }
+    return markup;
   }
   function renderQuestion(question, mock) {
     question = localizeEntry(question, "questions", question.id);
@@ -520,12 +591,53 @@
     mock.interval = window.setInterval(tick, 1000);
     tick();
   }
+  function saveActiveExam() {
+    if (!state.mock) return;
+    const exam = state.mock;
+    saveJson(KEYS.mock, {
+      id: exam.id,
+      type: exam.type,
+      title: exam.title,
+      duration: exam.duration,
+      endsAt: exam.endsAt,
+      submitted: exam.submitted,
+      questions: exam.questions,
+      answers: exam.answers || {},
+      flags: exam.flags || [],
+      score: exam.score || null
+    });
+  }
+  function recordExamAnswer(questionId, answer) {
+    if (!state.mock || state.mock.submitted || !["A", "B", "C", "D"].includes(answer)) return;
+    if (!state.mock.questions.some(function (question) { return question.id === questionId; })) return;
+    state.mock.answers[questionId] = answer;
+    saveActiveExam();
+    renderPractice();
+  }
+  function toggleExamFlag(questionId) {
+    if (!state.mock || state.mock.submitted) return;
+    const flags = state.mock.flags;
+    if (flags.includes(questionId)) state.mock.flags = flags.filter(function (id) { return id !== questionId; });
+    else flags.push(questionId);
+    saveActiveExam();
+    renderPractice();
+  }
   function submitMock(auto) {
     if (!state.mock || state.mock.submitted) return;
     state.mock.submitted = true;
+    const answers = state.mock.answers || {};
+    const correct = state.mock.questions.reduce(function (count, question) {
+      return count + (answers[question.id] === question.correctAnswer ? 1 : 0);
+    }, 0);
+    const answered = Object.keys(answers).length;
+    state.mock.score = {
+      correct: correct,
+      answered: answered,
+      percent: Math.round(correct / state.mock.questions.length * 100)
+    };
     if (state.mock.interval) window.clearInterval(state.mock.interval);
-    saveJson(KEYS.mock, state.mock);
-    toast(auto ? "Time is up. Mock exam submitted; solutions are revealed." : "Mock exam submitted. Solutions are now revealed.");
+    saveActiveExam();
+    toast(auto ? "Time is up. Exam submitted; solutions are revealed." : "Exam submitted. Solutions are now revealed.");
     if (state.page === "practice") renderPractice();
   }
   function markComplete(lessonId) {
@@ -715,37 +827,125 @@
     } catch (error) { toast(error.message, true); button.disabled = false; button.textContent = uiText("✦ Generate Extra Question"); }
   }
   async function generateMock(button) {
-    const existing = data.questions.pastExams;
-    const sourceQuestions = existing.map(function (question) { return question.title + "\n" + question.prompt + "\nRequired: " + question.required.join("; "); }).join("\n\n");
     button.disabled = true;
     button.textContent = uiText("Building your exam…");
     try {
       const instruction = language === "ar"
-        ? "أنشئ اختباراً تجريبياً كاملاً من 5 مسائل باللغة العربية ومؤقتاً، مستوحى من هذا المقرر ونمط الاختبارات وبنك الأسئلة. غطِّ KCL/Nodal وKVL/Mesh وThevenin والقدرة/اتفاقية الإشارة وممانعة التيار المتردد عند الملاءمة. يجب أن تتضمن كل مسألة بيانات رقمية كافية للحل. أعد JSON فقط بالشكل {\"title\":\"...\",\"duration\":45,\"questions\":[{\"title\":\"...\",\"topic\":\"...\",\"prompt\":\"...\",\"required\":[\"...\"],\"solution\":[\"...\"]}]}. اجعل الحلول متسلسلة ولا تضعها في نص السؤال. أمثلة المقرر:\n"
-        : "Generate a full 5-question timed mock exam modeled on this Electric Circuits course and the past-exam/question-bank style. It must cover a reasonable mix of KCL/nodal, KVL/mesh, Thevenin, power/sign convention, and sinusoidal impedance where appropriate. Every question must have enough explicit numerical information to solve without an unavailable diagram. Return JSON only: {\"title\":\"...\",\"duration\":45,\"questions\":[{\"title\":\"...\",\"topic\":\"...\",\"prompt\":\"...\",\"required\":[\"...\"],\"solution\":[\"...\"]}]}. Solutions must be stepwise, and not embedded in prompts. Course examples:\n";
-      const output = await gemini(instruction + sourceQuestions, []);
-      const exam = parseJsonPayload(output);
-      if (!Array.isArray(exam.questions) || exam.questions.length !== 5 || exam.questions.some(function (q) { return typeof q.prompt !== "string" || !Array.isArray(q.required) || !q.required.length || !Array.isArray(q.solution) || !q.solution.length; })) {
-        throw new Error("The generated mock exam did not contain five complete questions. Please try again.");
-      }
-      exam.duration = Math.max(10, Math.min(180, Number(exam.duration) || 45));
-      exam.id = "mock-" + Date.now();
-      exam.submitted = false;
-      exam.endsAt = Date.now() + exam.duration * 60000;
-      state.mock = exam;
-      data.questions.pastExams = exam.questions.map(function (question, index) {
-        question.id = "mock-q-" + index;
-        question.topic = question.topic || "Mock Exam";
-        question.source = "AI Mock Exam";
-        question.generated = true;
-        question.revealed = false;
-        return question;
+        ? "أنشئ اختباراً تجريبياً كاملاً من 5 أسئلة اختيار من متعدد باللغة العربية في الدوائر الكهربائية. غطِّ KCL/Nodal وKVL/Mesh وThevenin والقدرة وممانعة التيار المتردد عند الملاءمة، مع بيانات رقمية كافية. أعد JSON فقط بالشكل {\"title\":\"...\",\"questions\":[{\"question\":\"...\",\"options\":{\"A\":\"...\",\"B\":\"...\",\"C\":\"...\",\"D\":\"...\"},\"correctAnswer\":\"A\",\"explanation\":[\"خطوة 1...\",\"خطوة 2...\"]}]}. يجب أن تكون الإجابة الصحيحة حرفاً واحداً من A إلى D، والتفسير خطوات مرتبة. أمثلة المقرر:\n"
+        : "Generate a complete 5-question multiple-choice mock exam for this Electric Circuits course. Cover a reasonable mix of KCL/nodal, KVL/mesh, Thevenin, power/sign convention, and AC impedance when appropriate; include enough numerical information to solve each question. Return JSON only in this shape: {\"title\":\"...\",\"questions\":[{\"question\":\"...\",\"options\":{\"A\":\"...\",\"B\":\"...\",\"C\":\"...\",\"D\":\"...\"},\"correctAnswer\":\"A\",\"explanation\":[\"Step 1...\",\"Step 2...\"]}]}. correctAnswer must be exactly one letter A, B, C, or D. Explanations must be ordered solution steps. Course examples:\n";
+      const sourceQuestions = sourcePastExams.map(function (question) {
+        return { title: question.title, question: question.prompt, sourceSolution: question.solution };
       });
-      state.questionIndex = 0;
-      saveJson(KEYS.mock, { id: exam.id, title: exam.title, duration: exam.duration, endsAt: exam.endsAt, submitted: false, questions: data.questions.pastExams });
+      const output = await gemini(instruction + JSON.stringify(sourceQuestions), [], {
+        temperature: 0.25,
+        maxOutputTokens: 8192,
+        responseMimeType: "application/json"
+      });
+      const exam = parseJsonPayload(output);
+      if (!Array.isArray(exam.questions) || exam.questions.length !== 5) {
+        throw new Error("The generated mock exam did not contain five questions. Please try again.");
+      }
+      const questions = exam.questions.map(function (question, index) {
+        return normalizeExamQuestion(question, index, null, "AI Mock Exam");
+      });
+      beginExam({
+        type: "mock",
+        title: typeof exam.title === "string" ? exam.title : "Course-modelled paper",
+        duration: state.examDuration,
+        questions: questions
+      });
       renderPractice();
       toast("Your 5-question mock exam is ready. Timer started.");
     } catch (error) { toast(error.message, true); button.disabled = false; button.textContent = uiText("✦ Generate Mock Exam (AI)"); }
+  }
+  function normalizeExamQuestion(question, index, source, sourceLabel) {
+    if (!question || typeof question.question !== "string" || !question.question.trim() ||
+      !question.options || ["A", "B", "C", "D"].some(function (letter) {
+        return typeof question.options[letter] !== "string" || !question.options[letter].trim();
+      }) ||
+      typeof question.correctAnswer !== "string" || !["A", "B", "C", "D"].includes(question.correctAnswer.trim().toUpperCase())) {
+      throw new Error("An exam question is missing its question, four options, or valid correct answer. Please generate the exam again.");
+    }
+    const optionValues = ["A", "B", "C", "D"].map(function (letter) { return question.options[letter].trim().toLocaleLowerCase(); });
+    if (new Set(optionValues).size !== 4) {
+      throw new Error("An exam question must have four distinct answer choices. Please generate the exam again.");
+    }
+    const explanation = Array.isArray(question.explanation)
+      ? question.explanation
+      : typeof question.explanation === "string" ? [question.explanation] : [];
+    if (!explanation.length || explanation.some(function (step) { return typeof step !== "string" || !step.trim(); })) {
+      throw new Error("An exam question is missing its step-by-step explanation. Please generate the exam again.");
+    }
+    return {
+      id: source ? source.id : "mock-q-" + index,
+      title: source ? source.title : "Question " + (index + 1),
+      topic: source ? source.topic : "AI Mock Exam",
+      source: source ? source.source : sourceLabel,
+      prompt: question.question.trim(),
+      options: { A: question.options.A.trim(), B: question.options.B.trim(), C: question.options.C.trim(), D: question.options.D.trim() },
+      correctAnswer: question.correctAnswer.trim().toUpperCase(),
+      explanation: explanation,
+      image: source ? source.image : (typeof question.image === "string" ? question.image : null)
+    };
+  }
+  function beginExam(exam) {
+    if (state.mock && state.mock.interval) window.clearInterval(state.mock.interval);
+    state.mock = {
+      id: (exam.type === "past" ? "past-" : "mock-") + Date.now(),
+      type: exam.type,
+      title: exam.title,
+      duration: exam.duration,
+      endsAt: Date.now() + exam.duration * 60000,
+      submitted: false,
+      questions: exam.questions,
+      answers: {},
+      flags: [],
+      score: null
+    };
+    data.questions.pastExams = state.mock.questions;
+    state.questionIndex = 0;
+    saveActiveExam();
+  }
+  async function startPastExam(button) {
+    button.disabled = true;
+    button.textContent = uiText("Preparing past exam…");
+    try {
+      const sourceQuestions = sourcePastExams.map(function (question) {
+        return {
+          title: question.title,
+          question: question.prompt,
+          availableSolution: question.solution,
+          diagramAvailableInExam: Boolean(question.image)
+        };
+      });
+      const instruction = language === "ar"
+        ? "حوّل كل سؤال في أسئلة الاختبارات السابقة التالية إلى سؤال اختيار من متعدد، مع الحفاظ على موضوعه قدر الإمكان. لا تغيّر عدد الأسئلة ولا ترتيبها. استخدم الحل المتاح لحساب الإجابة؛ إذا كانت تفاصيل الرسم غير موجودة في النص، اجعل السؤال مفاهيمياً حول طريقة الحل بدلاً من اختلاق قيم رقمية. أعد JSON فقط بالشكل {\"title\":\"اختبار سابق\",\"questions\":[{\"question\":\"...\",\"options\":{\"A\":\"...\",\"B\":\"...\",\"C\":\"...\",\"D\":\"...\"},\"correctAnswer\":\"A\",\"explanation\":[\"خطوة 1...\",\"خطوة 2...\"]}]}. يجب أن يحتوي كل سؤال على أربعة خيارات متميزة وإجابة صحيحة واحدة مؤكدة، حرفها A أو B أو C أو D، وشرح خطوات الحل. استخدم سياق المقرر:\n"
+        : "Convert each supplied Past Exams item into one multiple-choice question while preserving its topic as closely as possible. Keep exactly the same number and order of questions. Use the supplied solution to determine the answer; if essential circuit details are only in the unavailable diagram, ask a conceptual question about the solving method rather than inventing numerical values. Return JSON only: {\"title\":\"Past Exam\",\"questions\":[{\"question\":\"...\",\"options\":{\"A\":\"...\",\"B\":\"...\",\"C\":\"...\",\"D\":\"...\"},\"correctAnswer\":\"A\",\"explanation\":[\"Step 1...\",\"Step 2...\"]}]}. Each question must have four distinct options, one confidently correct answer (a single A/B/C/D letter), and an ordered step-by-step explanation. Course context:\n";
+      const output = await gemini(instruction + JSON.stringify(sourceQuestions), [], {
+        temperature: 0.2,
+        maxOutputTokens: 16384,
+        responseMimeType: "application/json"
+      });
+      const exam = parseJsonPayload(output);
+      if (!Array.isArray(exam.questions) || exam.questions.length !== sourcePastExams.length) {
+        throw new Error("The converted past exam did not contain a matching question for every source problem. Please try again.");
+      }
+      const questions = exam.questions.map(function (question, index) {
+        return normalizeExamQuestion(question, index, sourcePastExams[index], "Past Exam");
+      });
+      beginExam({
+        type: "past",
+        title: typeof exam.title === "string" ? exam.title : "Past Exam",
+        duration: state.examDuration,
+        questions: questions
+      });
+      renderPractice();
+      toast("Past exam is ready. Timer started.");
+    } catch (error) {
+      toast(error.message, true);
+      button.disabled = false;
+      button.textContent = "▶ " + uiText("Start Exam Mode");
+    }
   }
   function updateImageLightboxZoom() {
     const image = document.getElementById("imageLightboxImage");
@@ -792,12 +992,24 @@
     applyTheme();
     document.getElementById("todayLabel").textContent = new Intl.DateTimeFormat(language === "ar" ? "ar" : "en", { weekday: "short", month: "short", day: "numeric" }).format(new Date()).toUpperCase();
     const savedMock = loadJson(KEYS.mock, null);
-    if (savedMock && !savedMock.submitted && Array.isArray(savedMock.questions) && savedMock.questions.length === 5 && savedMock.endsAt > Date.now()) {
+    const savedQuestionsAreValid = savedMock && Array.isArray(savedMock.questions) && savedMock.questions.length > 0 &&
+      savedMock.questions.every(function (question) {
+        return question && typeof question.id === "string" && question.options &&
+          ["A", "B", "C", "D"].every(function (letter) { return typeof question.options[letter] === "string"; }) &&
+          ["A", "B", "C", "D"].includes(question.correctAnswer);
+      });
+    if (savedMock && savedQuestionsAreValid && (savedMock.submitted || savedMock.endsAt > Date.now())) {
       state.mock = savedMock;
+      state.mock.answers = state.mock.answers || {};
+      state.mock.flags = state.mock.flags || [];
+      state.mock.type = state.mock.type || "mock";
       data.questions.pastExams = savedMock.questions;
     } else if (savedMock) localStorage.removeItem(KEYS.mock);
     updateProgress();
-    renderDashboard();
+    if (state.mock && !state.mock.submitted) {
+      state.practiceTab = "exams";
+      navigate("practice");
+    } else renderDashboard();
     const imageLightbox = document.getElementById("imageLightbox");
     const lightboxImage = document.getElementById("imageLightboxImage");
     const lightboxStage = document.getElementById("imageLightboxStage");
@@ -805,13 +1017,15 @@
     document.addEventListener("click", function (event) {
       const sourceImage = event.target.closest("img.article-image, img.question-image");
       if (sourceImage) { openImageLightbox(sourceImage); return; }
-      const target = event.target.closest("[data-page], [data-action], [data-practice-tab], [data-learn-index], .flashcard-scene");
+      const target = event.target.closest("[data-page], [data-action], [data-practice-tab], [data-learn-index], [data-exam-index], [data-answer], .flashcard-scene");
       if (!target) return;
       if (target.classList.contains("flashcard-scene")) { state.flipped = !state.flipped; renderFlashcards(); return; }
+      if (target.dataset.answer) { recordExamAnswer(target.dataset.question, target.dataset.answer); return; }
+      if (target.dataset.examIndex != null) { state.questionIndex = Number(target.dataset.examIndex); renderPractice(); return; }
       if (target.dataset.page) { navigate(target.dataset.page); return; }
       if (target.dataset.practiceTab) {
         if (state.practiceTab === "exams" && state.mock && !state.mock.submitted) {
-          const leave = window.confirm("Leave the active mock exam? Its timer will keep running.");
+          const leave = window.confirm("Leave the active exam? Its timer will keep running.");
           if (!leave) return;
         }
         state.practiceTab = target.dataset.practiceTab;
@@ -850,7 +1064,18 @@
       if (action === "next-question") { state.questionIndex = (state.questionIndex + 1) % getQuestions(state.practiceTab).length; renderPractice(); }
       if (action === "generate-extra") generateExtra(target);
       if (action === "generate-mock") generateMock(target);
+      if (action === "start-past-exam") startPastExam(target);
       if (action === "submit-mock") submitMock(false);
+      if (action === "toggle-flag") toggleExamFlag(target.dataset.question);
+      if (action === "exit-exam") {
+        if (state.mock && !state.mock.submitted && !window.confirm("Exit this exam? Your answers will be discarded.")) return;
+        if (state.mock && state.mock.interval) window.clearInterval(state.mock.interval);
+        state.mock = null;
+        data.questions.pastExams = sourcePastExams;
+        localStorage.removeItem(KEYS.mock);
+        state.questionIndex = 0;
+        renderPractice();
+      }
       if (action === "close-chat") document.getElementById("chatDialog").close();
       if (action === "close-image-lightbox") document.getElementById("imageLightbox").close();
       if (action === "image-zoom-in") setImageLightboxZoom(imageZoom + IMAGE_ZOOM_STEP);
@@ -881,6 +1106,13 @@
       localStorage.setItem(KEYS.theme, selectedTheme);
       localStorage.setItem(KEYS.themeMode, themeMode);
       applyTheme();
+    });
+
+    document.addEventListener("change", function (event) {
+      if (event.target.matches("[data-exam-duration]")) {
+        const duration = Number(event.target.value);
+        if (duration === 60 || duration === 120) state.examDuration = duration;
+      }
     });
 
     document.addEventListener("input", function (event) {
