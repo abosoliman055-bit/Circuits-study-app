@@ -44,6 +44,13 @@
     "Open AI settings": "افتح إعدادات الذكاء الاصطناعي",
     "Getting a hint…": "جارٍ إعداد تلميح…",
     "Could not get a hint:": "تعذّر الحصول على تلميح:",
+    "Close image preview": "إغلاق معاينة الصورة",
+    "Image preview": "معاينة الصورة",
+    "Image zoom controls": "أدوات تكبير الصورة",
+    "Open image preview": "فتح معاينة الصورة",
+    "Zoom out": "تصغير",
+    "Reset zoom": "إعادة ضبط التكبير",
+    "Zoom in": "تكبير",
     "Gemini model": "نموذج Gemini",
     "Gemini is busy or temporarily unavailable. Please switch to another model in AI & preferences and try again.": "Gemini مشغول أو غير متاح مؤقتاً. يُرجى التبديل إلى نموذج آخر من إعدادات الذكاء الاصطناعي ثم المحاولة مجدداً.",
     "Switch to light mode": "التبديل إلى الوضع الفاتح",
@@ -210,6 +217,13 @@
     result[UI_AR[english]] = english;
     return result;
   }, {});
+  const IMAGE_ZOOM_MIN = 1;
+  const IMAGE_ZOOM_MAX = 5;
+  const IMAGE_ZOOM_STEP = 0.25;
+  let imageZoom = IMAGE_ZOOM_MIN;
+  let imagePanX = 0;
+  let imagePanY = 0;
+  let imageDrag = null;
   function uiText(value) {
     const dictionary = language === "ar" ? UI_AR : UI_EN;
     return dictionary[value] || value;
@@ -406,7 +420,7 @@
     const completedList = lesson.sourceType === "section" ? progress.completedSections : progress.completedLectures;
     const done = completedList.includes(lesson.id);
     root.innerHTML = pageHeading("COURSE NOTES · STARTER COLLECTION", "Learn & understand", "Explore the core circuit methods with structured explanations and worked examples.") +
-      '<div class="learn-layout"><nav class="topic-list" aria-label="Lessons">' + data.lectures.map(function (source, index) { const entry = localizeEntry(source, "lessons", source.id); return '<button class="topic-choice ' + (index === state.learnIndex ? "active" : "") + '" data-learn-index="' + index + '"><strong>' + formatContent(entry.title) + '</strong><small>' + formatContent(entry.lecture) + '</small></button>'; }).join("") + '</nav><article class="learn-article"><div class="article-meta"><span>' + formatContent(lesson.lecture) + '</span><span>COURSE NOTE</span></div><h2>' + formatContent(lesson.title) + '</h2><p class="learn-summary">' + formatContent(lesson.summary) + '</p>' + (lesson.image ? '<img class="article-image" dir="ltr" src="' + escapeHtml(lesson.image) + '" alt="Course circuit diagram for ' + escapeHtml(lesson.title) + '" loading="lazy">' : "") +
+      '<div class="learn-layout"><nav class="topic-list" aria-label="Lessons">' + data.lectures.map(function (source, index) { const entry = localizeEntry(source, "lessons", source.id); return '<button class="topic-choice ' + (index === state.learnIndex ? "active" : "") + '" data-learn-index="' + index + '"><strong>' + formatContent(entry.title) + '</strong><small>' + formatContent(entry.lecture) + '</small></button>'; }).join("") + '</nav><article class="learn-article"><div class="article-meta"><span>' + formatContent(lesson.lecture) + '</span><span>COURSE NOTE</span></div><h2>' + formatContent(lesson.title) + '</h2><p class="learn-summary">' + formatContent(lesson.summary) + '</p>' + (lesson.image ? '<img class="article-image" dir="ltr" src="' + escapeHtml(lesson.image) + '" alt="Course circuit diagram for ' + escapeHtml(lesson.title) + '" aria-label="Open image preview" tabindex="0" role="button" aria-haspopup="dialog" loading="lazy">' : "") +
       lesson.sections.map(function (section) { return '<section class="lesson-block"><h3>' + formatContent(section.heading) + '</h3><p dir="auto">' + formatContent(section.body) + '</p>' + (section.formula ? '<div class="formula-box" dir="ltr">$$' + section.formula + "$$</div>" : "") + "</section>"; }).join("") +
       '<section class="example-card"><div class="eyebrow">SEPARATE FROM PRACTICE</div><h3>' + formatContent(lesson.example.title) + '</h3><p dir="auto">' + formatContent(lesson.example.body) + '</p><ol>' + lesson.example.steps.map(function (step) { return '<li dir="auto">' + formatContent(step) + "</li>"; }).join("") + '</ol></section><div class="article-actions"><button class="button button-primary" data-action="toggle-complete" data-lesson="' + escapeHtml(lesson.id) + '">' + (done ? "✓ Completed" : "Mark lesson complete") + '</button><button class="button" data-action="simple-explain" data-lesson="' + escapeHtml(lesson.id) + '">Explain more simply (AI) ↗</button><button class="button button-quiet" data-action="ask-lesson" data-lesson="' + escapeHtml(lesson.id) + '">Ask AI about this lesson</button></div><div class="question-meta" style="margin-top:12px">SOURCE: ' + escapeHtml(lesson.source) + "</div></article></div>" + renderFormulaReference();
     applyLanguage();
@@ -480,7 +494,7 @@
           ? '<p dir="auto">' + uiText("Could not get a hint:") + " " + formatContent(hint.message) + "</p>"
           : '<p dir="auto">' + formatContent(hint.text) + "</p>";
     const hintMarkup = !isRevealed ? '<div class="hint-tools"><button class="button button-small" data-action="ask-hint" data-question="' + escapeHtml(question.id) + '"' + (hintVisible && hint.status === "loading" ? " disabled" : "") + '>' + (hintVisible && hint.status === "loading" ? uiText("Getting a hint…") : uiText("Ask AI for a Hint")) + '</button>' + (hintVisible ? '<details class="hint-box" open><summary>' + uiText("AI Hint") + '</summary><div class="hint-content">' + hintContent + "</div></details>" : "") + "</div>" : "";
-    return '<article class="question-card"><div class="question-header"><div><div class="question-meta"><span>' + formatContent(question.topic) + '</span><span>·</span><span>' + formatContent(question.source || "AI-generated practice") + '</span></div><h2>' + formatContent(question.title) + '</h2></div><span class="question-badge">' + (isGenerated ? "AI GENERATED" : "TRY FIRST") + '</span></div><div class="question-prompt" dir="auto">' + formatContent(question.prompt) + '</div>' + (question.image ? '<img class="question-image" dir="ltr" src="' + escapeHtml(question.image) + '" alt="Circuit diagram for ' + escapeHtml(question.title) + '" loading="lazy" onerror="this.hidden=true">' : "") +
+    return '<article class="question-card"><div class="question-header"><div><div class="question-meta"><span>' + formatContent(question.topic) + '</span><span>·</span><span>' + formatContent(question.source || "AI-generated practice") + '</span></div><h2>' + formatContent(question.title) + '</h2></div><span class="question-badge">' + (isGenerated ? "AI GENERATED" : "TRY FIRST") + '</span></div><div class="question-prompt" dir="auto">' + formatContent(question.prompt) + '</div>' + (question.image ? '<img class="question-image" dir="ltr" src="' + escapeHtml(question.image) + '" alt="Circuit diagram for ' + escapeHtml(question.title) + '" aria-label="Open image preview" loading="lazy" onerror="this.hidden=true" tabindex="0" role="button" aria-haspopup="dialog">' : "") +
       hintMarkup + '<section class="required-box"><h3>Required <span>/ المطاليب</span></h3><ul>' + (question.required || []).map(function (item) { return '<li dir="auto">' + formatContent(item) + "</li>"; }).join("") + "</ul></section>" +
       '<div class="scratch-area"><label for="scratch-' + escapeHtml(question.id) + '">Your working / scratchpad</label><textarea id="scratch-' + escapeHtml(question.id) + '" data-scratch-key="' + escapeHtml(key) + '" placeholder="Write your setup, equations, or notes here...">' + escapeHtml(scratch[key] || "") + '</textarea><div class="scratch-saved">Saved automatically on this device</div></div>' +
       '<div class="solution-wrap">' + (isRevealed ? '<section class="solution-details"><h3>Solution & answer</h3><ol>' + (question.solution || []).map(function (step) { return '<li dir="auto">' + formatContent(step) + "</li>"; }).join("") + "</ol></section>" : '<button class="button button-primary" data-action="show-solution" data-question="' + escapeHtml(question.id) + '">Show Solution / إظهار الحل</button>') + '</div><div class="question-actions"><button class="button button-small" data-action="mark-solved" data-question="' + escapeHtml(question.id) + '">' + (progress.solvedQuestions.includes(question.id) ? "✓ Marked solved" : "Mark as solved") + "</button>" + (state.practiceTab === "sections" ? '<button class="button button-small" data-action="mark-section" data-question="' + escapeHtml(question.id) + '">' + (progress.completedSections.includes(question.id) ? "✓ Section reviewed" : "Mark section complete") + "</button>" : "") + '<button class="button button-small" data-action="ask-question" data-question="' + escapeHtml(question.id) + '">Ask AI about this problem ↗</button>' +
@@ -733,6 +747,47 @@
       toast("Your 5-question mock exam is ready. Timer started.");
     } catch (error) { toast(error.message, true); button.disabled = false; button.textContent = uiText("✦ Generate Mock Exam (AI)"); }
   }
+  function updateImageLightboxZoom() {
+    const image = document.getElementById("imageLightboxImage");
+    const stage = document.getElementById("imageLightboxStage");
+    image.style.transform = "translate3d(" + imagePanX + "px, " + imagePanY + "px, 0) scale(" + imageZoom + ")";
+    stage.classList.toggle("is-zoomed", imageZoom > IMAGE_ZOOM_MIN);
+    document.getElementById("imageZoomLevel").textContent = Math.round(imageZoom * 100) + "%";
+    document.querySelector('[data-action="image-zoom-out"]').disabled = imageZoom <= IMAGE_ZOOM_MIN;
+    document.querySelector('[data-action="image-zoom-in"]').disabled = imageZoom >= IMAGE_ZOOM_MAX;
+  }
+  function constrainImageLightboxPan() {
+    const image = document.getElementById("imageLightboxImage");
+    const maxPanX = image.offsetWidth * (imageZoom - IMAGE_ZOOM_MIN) / 2;
+    const maxPanY = image.offsetHeight * (imageZoom - IMAGE_ZOOM_MIN) / 2;
+    imagePanX = Math.max(-maxPanX, Math.min(maxPanX, imagePanX));
+    imagePanY = Math.max(-maxPanY, Math.min(maxPanY, imagePanY));
+  }
+  function setImageLightboxZoom(zoom) {
+    imageZoom = Math.max(IMAGE_ZOOM_MIN, Math.min(IMAGE_ZOOM_MAX, zoom));
+    if (imageZoom === IMAGE_ZOOM_MIN) {
+      imagePanX = 0;
+      imagePanY = 0;
+    } else constrainImageLightboxPan();
+    updateImageLightboxZoom();
+  }
+  function resetImageLightboxZoom() {
+    imageZoom = IMAGE_ZOOM_MIN;
+    imagePanX = 0;
+    imagePanY = 0;
+    imageDrag = null;
+    document.getElementById("imageLightboxStage").classList.remove("is-dragging");
+    updateImageLightboxZoom();
+  }
+  function openImageLightbox(sourceImage) {
+    const image = document.getElementById("imageLightboxImage");
+    const dialog = document.getElementById("imageLightbox");
+    image.src = sourceImage.currentSrc || sourceImage.src;
+    image.alt = sourceImage.alt;
+    dialog.setAttribute("aria-label", sourceImage.alt || uiText("Image preview"));
+    resetImageLightboxZoom();
+    dialog.showModal();
+  }
   function init() {
     applyTheme();
     document.getElementById("todayLabel").textContent = new Intl.DateTimeFormat(language === "ar" ? "ar" : "en", { weekday: "short", month: "short", day: "numeric" }).format(new Date()).toUpperCase();
@@ -743,8 +798,13 @@
     } else if (savedMock) localStorage.removeItem(KEYS.mock);
     updateProgress();
     renderDashboard();
+    const imageLightbox = document.getElementById("imageLightbox");
+    const lightboxImage = document.getElementById("imageLightboxImage");
+    const lightboxStage = document.getElementById("imageLightboxStage");
 
     document.addEventListener("click", function (event) {
+      const sourceImage = event.target.closest("img.article-image, img.question-image");
+      if (sourceImage) { openImageLightbox(sourceImage); return; }
       const target = event.target.closest("[data-page], [data-action], [data-practice-tab], [data-learn-index], .flashcard-scene");
       if (!target) return;
       if (target.classList.contains("flashcard-scene")) { state.flipped = !state.flipped; renderFlashcards(); return; }
@@ -792,6 +852,10 @@
       if (action === "generate-mock") generateMock(target);
       if (action === "submit-mock") submitMock(false);
       if (action === "close-chat") document.getElementById("chatDialog").close();
+      if (action === "close-image-lightbox") document.getElementById("imageLightbox").close();
+      if (action === "image-zoom-in") setImageLightboxZoom(imageZoom + IMAGE_ZOOM_STEP);
+      if (action === "image-zoom-out") setImageLightboxZoom(imageZoom - IMAGE_ZOOM_STEP);
+      if (action === "image-zoom-reset") resetImageLightboxZoom();
       if (action === "ask-question") {
         const question = getQuestions(state.practiceTab).find(function (item) { return item.id === target.dataset.question; });
         if (question) {
@@ -845,8 +909,45 @@
       }
     });
     document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && imageLightbox.open) { event.preventDefault(); imageLightbox.close(); return; }
       if (event.target.closest && event.target.closest(".flashcard-scene") && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); state.flipped = !state.flipped; renderFlashcards(); }
+      if (event.target.matches && event.target.matches("img.article-image, img.question-image") && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); openImageLightbox(event.target); }
     });
+
+    imageLightbox.addEventListener("click", function (event) { if (event.target === this) this.close(); });
+    imageLightbox.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") { event.preventDefault(); this.close(); }
+    });
+    imageLightbox.addEventListener("close", function () {
+      resetImageLightboxZoom();
+      lightboxImage.removeAttribute("src");
+      lightboxImage.alt = "";
+    });
+    lightboxStage.addEventListener("wheel", function (event) {
+      event.preventDefault();
+      setImageLightboxZoom(imageZoom + (event.deltaY < 0 ? IMAGE_ZOOM_STEP : -IMAGE_ZOOM_STEP));
+    }, { passive: false });
+    lightboxStage.addEventListener("click", function (event) { if (event.target === this) imageLightbox.close(); });
+    lightboxImage.addEventListener("pointerdown", function (event) {
+      if (imageZoom <= IMAGE_ZOOM_MIN || event.button !== 0) return;
+      imageDrag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, panX: imagePanX, panY: imagePanY };
+      lightboxImage.setPointerCapture(event.pointerId);
+      lightboxStage.classList.add("is-dragging");
+    });
+    lightboxImage.addEventListener("pointermove", function (event) {
+      if (!imageDrag || event.pointerId !== imageDrag.pointerId) return;
+      imagePanX = imageDrag.panX + event.clientX - imageDrag.startX;
+      imagePanY = imageDrag.panY + event.clientY - imageDrag.startY;
+      constrainImageLightboxPan();
+      updateImageLightboxZoom();
+    });
+    function stopImageDrag(event) {
+      if (!imageDrag || (event && event.pointerId !== imageDrag.pointerId)) return;
+      imageDrag = null;
+      lightboxStage.classList.remove("is-dragging");
+    }
+    lightboxImage.addEventListener("pointerup", stopImageDrag);
+    lightboxImage.addEventListener("pointercancel", stopImageDrag);
 
     document.getElementById("toggleKeyVisibility").addEventListener("click", function () {
       const input = document.getElementById("apiKeyInput");
